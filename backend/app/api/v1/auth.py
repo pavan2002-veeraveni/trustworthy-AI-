@@ -36,7 +36,10 @@ def register(body: RegisterRequest, db: Db, settings: Config):
     if "@" not in email or "." not in email.split("@")[-1]:
         raise Conflict("Please provide a valid email address")
     if db.scalar(select(User).where(func.lower(User.username) == username.lower())):
-        raise Conflict("Username is already taken")
+        raise Conflict(
+            f"Username '{username}' is already taken. Please pick a unique username "
+            "(multiple users can share the 'end-user' role)."
+        )
     if db.scalar(select(User).where(func.lower(User.email) == email)):
         raise Conflict("Email is already registered")
     user = User(

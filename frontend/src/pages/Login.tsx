@@ -12,12 +12,21 @@ const ROLE_HINTS = [
   { role: "end-user", label: "End User", username: "enduser", desc: "Browse docs, search, generate & view end-user release notes" },
 ] as const;
 
+const RESERVED_SEEDED_USERNAMES = new Set<string>(ROLE_HINTS.map((r) => r.username));
+
 export default function Login() {
   const { login, register } = useAuth();
   const navigate = useNavigate();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState({ username: "", email: "", full_name: "", password: "" });
+
+  function switchMode(next: "login" | "register") {
+    setMode(next);
+    if (next === "register" && RESERVED_SEEDED_USERNAMES.has(form.username.trim().toLowerCase())) {
+      setForm({ ...form, username: "" });
+    }
+  }
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -52,23 +61,38 @@ export default function Login() {
             <span className="text-sm font-semibold">Authentication &amp; Role-Based Access Control</span>
           </div>
           <div className="mb-4 flex gap-2">
-            <Button size="sm" variant={mode === "login" ? "default" : "outline"} onClick={() => setMode("login")}>Sign in</Button>
-            <Button size="sm" variant={mode === "register" ? "default" : "outline"} onClick={() => setMode("register")}>Create account</Button>
+            <Button size="sm" variant={mode === "login" ? "default" : "outline"} onClick={() => switchMode("login")}>Sign in</Button>
+            <Button size="sm" variant={mode === "register" ? "default" : "outline"} onClick={() => switchMode("register")}>Create account</Button>
           </div>
           <form className="space-y-3" onSubmit={onSubmit}>
             <div>
-              <label htmlFor="auth-username">{mode === "login" ? "Username or email" : "Username"}</label>
-              <input id="auth-username" required value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value })} />
+              <label htmlFor="auth-username">{mode === "login" ? "Username or email" : "Unique username"}</label>
+              <input
+                id="auth-username"
+                required
+                placeholder={mode === "login" ? "admin, developer, or your username" : "e.g. chinna or pavan900"}
+                value={form.username}
+                onChange={(e) => setForm({ ...form, username: e.target.value })}
+              />
+              {mode === "register" && (
+                <p className="mt-1 text-xs text-muted">
+                  Pick your own unique username (multiple users can have the <code>end-user</code> role).
+                </p>
+              )}
             </div>
             {mode === "register" && (
               <>
                 <div>
                   <label htmlFor="auth-email">Email</label>
-                  <input id="auth-email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                  <input id="auth-email" type="email" required placeholder="you@example.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
                 </div>
                 <div>
                   <label htmlFor="auth-name">Full name</label>
-                  <input id="auth-name" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} />
+                  <input id="auth-name" placeholder="Your full name" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} />
+                </div>
+                <div>
+                  <label htmlFor="auth-role">Assigned role</label>
+                  <input id="auth-role" value="end-user" disabled readOnly />
                 </div>
               </>
             )}
@@ -87,9 +111,10 @@ export default function Login() {
           )}
         </Card>
 
-        <Card title="Platform roles (from requirements)">
+        <Card title="Platform roles (multiple users per role)">
           <p className="mb-3 text-sm text-muted">
-            Select a role below to fill the username. Passwords are supplied via environment variables (<code>DEMO_*_PASSWORD</code>) and never stored in client code:
+            Every account gets its own unique username and email. Multiple accounts can share any role below.
+            Passwords come from environment variables (<code>DEMO_*_PASSWORD</code>):
           </p>
           <div className="space-y-2">
             {ROLE_HINTS.map((hint) => (
@@ -108,7 +133,7 @@ export default function Login() {
                   <span className="rounded bg-card px-2 py-0.5 text-xs font-mono text-primary">{hint.role}</span>
                 </div>
                 <p className="mt-1 text-xs text-muted">{hint.desc}</p>
-                <p className="mt-1 text-xs font-mono text-muted">username: {hint.username}</p>
+                <p className="mt-1 text-xs font-mono text-muted">seeded sign-in username: {hint.username}</p>
               </button>
             ))}
           </div>
