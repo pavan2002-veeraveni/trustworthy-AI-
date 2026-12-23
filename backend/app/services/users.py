@@ -1,19 +1,14 @@
-"""User management helpers and demo account seeding (never exposes password hashes)."""
+"""User management helpers and env-configured demo account seeding (no hardcoded passwords)."""
 import logging
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.core.config import Settings
 from app.core.security import hash_password, permissions_for
 from app.database.models import User
 
 log = logging.getLogger("app.users")
-
-DEMO_ACCOUNTS = (
-    ("admin", "admin@tgai.local", "Platform Admin", "admin", "Admin@123"),
-    ("developer", "developer@tgai.local", "Lead Developer", "developer", "Dev@123"),
-    ("enduser", "enduser@tgai.local", "Product End User", "end-user", "User@123"),
-)
 
 
 def serialize_user(user: User, *, include_permissions: bool = False) -> dict:
@@ -45,10 +40,18 @@ def count_active_admins(db: Session) -> int:
     ) or 0
 
 
-def seed_demo_users(db: Session) -> int:
-    """Ensure the three role accounts from the assessment exist (idempotent)."""
+def seed_demo_users(db: Session, settings: Settings) -> int:
+    """Seed role accounts only from environment variables (never hardcoded credentials)."""
+    specs = (
+        ("admin", "admin@example.local", "Platform Admin", "admin", settings.demo_admin_password),
+        ("developer", "developer@example.local", "Lead Developer", "developer", settings.demo_developer_password),
+        ("enduser", "enduser@example.local", "Product End User", "end-user", settings.demo_enduser_password),
+    )
     created = 0
-    for username, email, full_name, role, password in DEMO_ACCOUNTS:
+    for username, email, full_name, role, secret in specs:
+        password = secret.get_secret_value().strip() if secret else ""
+        if not password:
+            continue
         existing = db.scalar(select(User).where(User.username == username))
         if existing is None:
             db.add(User(
@@ -62,5 +65,5 @@ def seed_demo_users(db: Session) -> int:
             created += 1
     if created:
         db.commit()
-        log.info("seeded %s demo RBAC accounts (admin, developer, enduser)", created)
+        log.info("seeded %s RBAC accounts from environment configuration", created)
     return created

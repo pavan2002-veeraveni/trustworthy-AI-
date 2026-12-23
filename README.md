@@ -98,7 +98,20 @@ A real model will give different numbers, possibly with a smaller or no improvem
 ## Security
 Secrets come from the environment; `.env` is git-ignored. Uploads are UTF-8 `.txt` only, size-limited,
 never written to disk. Queries go through the ORM, errors are sanitised, logs and traces redacted,
-CSV cells guarded against formula injection. There is no authentication, so do not expose this publicly.
+and CSV cells guarded against formula injection. Authentication uses `scrypt`-hashed passwords and
+HS256 JWT tokens, with role-based access control (`admin`, `developer`, `end-user`). Optional demo
+accounts are seeded only when `SEED_DEMO_USERS=true` and `DEMO_*_PASSWORD` environment variables are
+explicitly supplied; no passwords or keys are hardcoded in the repository.
+
+## Extra Mode & Sandbox Note (Task 5, Deliverable 10)
+This project implements option **(a) streaming token output rendered progressively** over Server-Sent
+Events (`POST /api/v1/generation/stream`), rather than option (c) code generation and execution.
+Because no model-generated code is ever written to disk or executed, an OS/container execution
+sandbox is not required for generation—host command-execution and filesystem escape risks are
+eliminated by design. Streamed tokens are rendered in React as plain text (preventing XSS / HTML
+injection) and remain explicitly unaccepted until the pipeline emits a `final` event after schema,
+citation, grounding, and critic validation succeed. For running the application itself in isolated
+environments, multi-stage Docker images run the backend as a non-root user (`app`, uid `10001`).
 
 ## Reflection
 This project started from a simple idea: a model's output is a proposal, not a result. Pydantic
@@ -112,7 +125,9 @@ The tests passed for a two-attempt case, and only the end-to-end evidence expose
 broken fields in code also proved safer than trusting an instruction to keep the rest unchanged.
 
 Citations needed a similar compromise. The required schema holds one flat list, which cannot say which
-chunk supports which change, so each change carries its own marker.
+chunk supports which change, so each change carries its own marker. Streaming added another constraint:
+tokens must reach the user progressively without presenting an unverified draft as finished, so the UI
+waits for the `final` validation event before accepting the note.
 
 The main limit is measurement. The offline mock makes the system testable and reproducible, but its
 hallucination rates are chosen by design and say nothing about a real model. With a real model, the
@@ -121,5 +136,6 @@ A lexical check also misses paraphrase, and embedding retrieval can return weakl
 still look like valid sources. A valid citation id only proves the chunk exists and was retrieved; whether it
 actually supports the sentence is a separate question, which is why the two checks are kept apart.
 
-Next steps would be a labelled human subset to measure judge agreement, a similarity threshold for
-refusing to write when evidence is weak, and repeated runs to show how stable the rates are.
+Next steps would be running the full suite against a live provider, adding a labelled human subset to
+measure judge agreement, introducing a similarity threshold to refuse weak evidence, and executing
+repeated runs to report variance across hallucination rates.

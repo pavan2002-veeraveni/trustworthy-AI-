@@ -130,10 +130,21 @@ def task5(ctx: Context) -> None:
     for case in evaluation.load_cases("dev_requests.json")[:3]:
         events: list = []
         run = ctx.generate(case, critic=True, grounding=True, stream_log=events)
-        tokens = [e["data"]["text"] for e in events if e["event"] == "token"]
-        samples.append({"request": case["prompt"], "token_events": len(tokens),
+        streamed_by_attempt: list[dict] = []
+        current: dict | None = None
+        token_count = 0
+        for e in events:
+            if e["event"] == "attempt":
+                current = {"attempt": e["data"]["attempt"], "text": ""}
+                streamed_by_attempt.append(current)
+            elif e["event"] == "token":
+                token_count += 1
+                if current is not None:
+                    current["text"] += e["data"]["text"]
+        samples.append({"request": case["prompt"], "token_events": token_count,
                         "event_order": [e["event"] for e in events if e["event"] != "token"],
-                        "streamed_text": "".join(tokens), "final": events[-1]["data"], "status": run.status})
+                        "streamed_by_attempt": streamed_by_attempt,
+                        "final": events[-1]["data"], "status": run.status})
     ctx.save("task5_stream_samples.json", samples)
 
 

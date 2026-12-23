@@ -1,13 +1,23 @@
 """Offline, deterministic fixtures. Set TEST_DATABASE_URL to run the same suite on PostgreSQL."""
 import json
 import os
+import secrets
 import tempfile
 
 TMP = tempfile.mkdtemp()
+TEST_PASSWORDS = {
+    "admin": secrets.token_urlsafe(12),
+    "developer": secrets.token_urlsafe(12),
+    "enduser": secrets.token_urlsafe(12),
+}
 os.environ.update(
     DATABASE_URL=os.environ.get("TEST_DATABASE_URL", f"sqlite:///{TMP}/test.db"),
     LLM_PROVIDER="mock", OPENAI_API_KEY="", MOCK_FAULTS="false", TRACES_DIR=f"{TMP}/traces",
-    RATE_LIMIT_PER_MINUTE="0")
+    RATE_LIMIT_PER_MINUTE="0",
+    SEED_DEMO_USERS="true",
+    DEMO_ADMIN_PASSWORD=TEST_PASSWORDS["admin"],
+    DEMO_DEVELOPER_PASSWORD=TEST_PASSWORDS["developer"],
+    DEMO_ENDUSER_PASSWORD=TEST_PASSWORDS["enduser"])
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
@@ -61,9 +71,10 @@ def client():
     from app.services.users import seed_demo_users
 
     with get_sessionmaker()() as session:
-        seed_demo_users(session)
+        seed_demo_users(session, get_settings())
     with TestClient(app) as test_client:
-        login = test_client.post("/api/v1/auth/login", json={"username": "admin", "password": "Admin@123"})
+        login = test_client.post("/api/v1/auth/login",
+                                 json={"username": "admin", "password": TEST_PASSWORDS["admin"]})
         token = login.json()["data"]["access_token"]
         test_client.headers["Authorization"] = f"Bearer {token}"
         yield test_client
@@ -74,7 +85,7 @@ def anon_client():
     from app.services.users import seed_demo_users
 
     with get_sessionmaker()() as session:
-        seed_demo_users(session)
+        seed_demo_users(session, get_settings())
     with TestClient(app) as test_client:
         yield test_client
 

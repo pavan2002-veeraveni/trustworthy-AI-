@@ -25,7 +25,7 @@ async def lifespan(_: FastAPI):
                        .values(status="failed", error="interrupted by server restart"))
             db.commit()
             if get_settings().seed_demo_users:
-                seed_demo_users(db)
+                seed_demo_users(db, get_settings())
     except SQLAlchemyError:
         logging.getLogger("app").warning("database not ready; run `alembic upgrade head`")
     yield

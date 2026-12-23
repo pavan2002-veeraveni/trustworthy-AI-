@@ -29,9 +29,22 @@
         "status",
         "final"
       ],
-      "streamed_text": "{\"title\": \"Rate limit update - a comprehensive overview of everything newRate limit update - a comprehensive overview of everything new\", \"audience\": \"developer\", \"summary\": \"Nimbus API rate limits changed in version 4.2. Rate limit counters reset every 60 seconds.\", \"changes\": [\"Nimbus API rate limits changed in version 4.2. [api-rate-limits#0]\", \"Rate limit counters reset every 60 seconds. [api-rate-limits#0]\", \"Each API token may send 600 requests per minute on the Team plan. [api-rate-limits#0]\", \"Requests over the limit receive HTTP status 429 with a Retry-After header. [api-rate-limits#0]\"], \"breaking\": false, \"citations\": [\"api-rate-limits#0\"]}{\"title\": \"Rate limit update - a comprehensive overview of everything newRate limit update - a comprehensive overview of everything new\", \"audience\": \"developer\", \"summary\": \"Nimbus API rate limits changed in version 4.2. Rate limit counters reset every 60 seconds.\", \"changes\": [\"Nimbus API rate limits changed in version 4.2. [api-rate-limits#0]\", \"Rate limit counters reset every 60 seconds. [api-rate-limits#0]\", \"Each API token may send 600 requests per minute on the Team plan. [api-rate-limits#0]\", \"Requests over the limit receive HTTP status 429 with a Retry-After header. [api-rate-limits#0]\"], \"breaking\": false, \"citations\": [\"api-rate-limits#0\"]}{\"title\": \"Rate limit update\", \"audience\": \"developer\", \"summary\": \"Nimbus API rate limits changed in version 4.2. Rate limit counters reset every 60 seconds.\", \"changes\": [\"Nimbus API rate limits changed in version 4.2. [api-rate-limits#0]\", \"Rate limit counters reset every 60 seconds. [api-rate-limits#0]\", \"Each API token may send 600 requests per minute on the Team plan. [api-rate-limits#0]\", \"Requests over the limit receive HTTP status 429 with a Retry-After header. [api-rate-limits#0]\"], \"breaking\": false, \"citations\": [\"api-rate-limits#0\"]}",
+      "streamed_by_attempt": [
+        {
+          "attempt": 1,
+          "text": "{\"title\": \"Rate limit update - a comprehensive overview of everything newRate limit update - a comprehensive overview of everything new\", \"audience\": \"developer\", \"summary\": \"Nimbus API rate limits changed in version 4.2. Rate limit counters reset every 60 seconds.\", \"changes\": [\"Nimbus API rate limits changed in version 4.2. [api-rate-limits#0]\", \"Rate limit counters reset every 60 seconds. [api-rate-limits#0]\", \"Each API token may send 600 requests per minute on the Team plan. [api-rate-limits#0]\", \"Requests over the limit receive HTTP status 429 with a Retry-After header. [api-rate-limits#0]\"], \"breaking\": false, \"citations\": [\"api-rate-limits#0\"]}"
+        },
+        {
+          "attempt": 2,
+          "text": "{\"title\": \"Rate limit update - a comprehensive overview of everything newRate limit update - a comprehensive overview of everything new\", \"audience\": \"developer\", \"summary\": \"Nimbus API rate limits changed in version 4.2. Rate limit counters reset every 60 seconds.\", \"changes\": [\"Nimbus API rate limits changed in version 4.2. [api-rate-limits#0]\", \"Rate limit counters reset every 60 seconds. [api-rate-limits#0]\", \"Each API token may send 600 requests per minute on the Team plan. [api-rate-limits#0]\", \"Requests over the limit receive HTTP status 429 with a Retry-After header. [api-rate-limits#0]\"], \"breaking\": false, \"citations\": [\"api-rate-limits#0\"]}"
+        },
+        {
+          "attempt": 3,
+          "text": "{\"title\": \"Rate limit update\", \"audience\": \"developer\", \"summary\": \"Nimbus API rate limits changed in version 4.2. Rate limit counters reset every 60 seconds.\", \"changes\": [\"Nimbus API rate limits changed in version 4.2. [api-rate-limits#0]\", \"Rate limit counters reset every 60 seconds. [api-rate-limits#0]\", \"Each API token may send 600 requests per minute on the Team plan. [api-rate-limits#0]\", \"Requests over the limit receive HTTP status 429 with a Retry-After header. [api-rate-limits#0]\"], \"breaking\": false, \"citations\": [\"api-rate-limits#0\"]}"
+        }
+      ],
       "final": {
-        "generation_id": "35889dab-b4cf-4824-bf0c-c1d9a1cf2866",
+        "generation_id": "69e03b32-5de7-43a0-ba7a-5f9392b8ace3",
         "status": "accepted",
         "attempts": 3,
         "critiques": 1,
@@ -77,9 +90,18 @@
         "status",
         "final"
       ],
-      "streamed_text": "{\"title\": \"Webhook security\", \"audience\": \"developer\", \"summary\": \"Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. Failed deliveries are retried 5 times with exponential backoff.\", \"changes\": [\"Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. [webhooks#0]\", \"Failed deliveries are retried 5 times with exponential backoff. [webhooks#0]\", \"A delivery times out after 10 seconds. [webhooks#0]\", \"After 3 days of continuous failures the endpoint is disabled and workspace admins receive an email. [webhooks#0]\", \"Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. [webhooks#0]\"], \"breaking\": false, \"citations\": [\"webhooks#0\"]}{\"title\": \"Webhook security\", \"audience\": \"developer\", \"summary\": \"Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. Failed deliveries are retried 5 times with exponential backoff.\", \"changes\": [\"Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. [webhooks#0]\", \"Failed deliveries are retried 5 times with exponential backoff. [webhooks#0]\", \"A delivery times out after 10 seconds. [webhooks#0]\", \"After 3 days of continuous failures the endpoint is disabled and workspace admins receive an email. [webhooks#0]\"], \"breaking\": false, \"citations\": [\"webhooks#0\"]}",
+      "streamed_by_attempt": [
+        {
+          "attempt": 1,
+          "text": "{\"title\": \"Webhook security\", \"audience\": \"developer\", \"summary\": \"Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. Failed deliveries are retried 5 times with exponential backoff.\", \"changes\": [\"Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. [webhooks#0]\", \"Failed deliveries are retried 5 times with exponential backoff. [webhooks#0]\", \"A delivery times out after 10 seconds. [webhooks#0]\", \"After 3 days of continuous failures the endpoint is disabled and workspace admins receive an email. [webhooks#0]\", \"Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. [webhooks#0]\"], \"breaking\": false, \"citations\": [\"webhooks#0\"]}"
+        },
+        {
+          "attempt": 2,
+          "text": "{\"title\": \"Webhook security\", \"audience\": \"developer\", \"summary\": \"Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. Failed deliveries are retried 5 times with exponential backoff.\", \"changes\": [\"Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. [webhooks#0]\", \"Failed deliveries are retried 5 times with exponential backoff. [webhooks#0]\", \"A delivery times out after 10 seconds. [webhooks#0]\", \"After 3 days of continuous failures the endpoint is disabled and workspace admins receive an email. [webhooks#0]\"], \"breaking\": false, \"citations\": [\"webhooks#0\"]}"
+        }
+      ],
       "final": {
-        "generation_id": "bc020e62-e083-4f90-a288-f53c8805167d",
+        "generation_id": "93378773-e94e-43c2-b29e-85d1a7a836a9",
         "status": "accepted",
         "attempts": 2,
         "critiques": 2,
@@ -118,9 +140,14 @@
         "status",
         "final"
       ],
-      "streamed_text": "{\"title\": \"Single sign-on\", \"audience\": \"admin\", \"summary\": \"Single sign-on supports SAML 2.0 and OpenID Connect providers. Admins can require SSO for all members from the Security settings page.\", \"changes\": [\"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"SSO is available on the Enterprise plan only. [sso#0]\", \"Users who already have a password keep it until an admin enforces SSO. [sso#0]\"], \"breaking\": false, \"citations\": [\"sso#0\"]}",
+      "streamed_by_attempt": [
+        {
+          "attempt": 1,
+          "text": "{\"title\": \"Single sign-on\", \"audience\": \"admin\", \"summary\": \"Single sign-on supports SAML 2.0 and OpenID Connect providers. Admins can require SSO for all members from the Security settings page.\", \"changes\": [\"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"SSO is available on the Enterprise plan only. [sso#0]\", \"Users who already have a password keep it until an admin enforces SSO. [sso#0]\"], \"breaking\": false, \"citations\": [\"sso#0\"]}"
+        }
+      ],
       "final": {
-        "generation_id": "2b1163fe-b03d-485e-8522-f8871cb366d6",
+        "generation_id": "8ed5d488-6a01-4ad4-8344-0093c625156e",
         "status": "accepted",
         "attempts": 1,
         "critiques": 1,

@@ -160,6 +160,9 @@ jobs:
           POSTGRES_PASSWORD: ci_staging_password
           JWT_SECRET_KEY: ci_staging_jwt_secret_key_for_smoke_test
         run: |
+          export DEMO_ADMIN_PASSWORD="$(openssl rand -hex 12)"
+          export DEMO_DEVELOPER_PASSWORD="$(openssl rand -hex 12)"
+          export DEMO_ENDUSER_PASSWORD="$(openssl rand -hex 12)"
           docker compose -f docker-compose.staging.yml up --build -d --wait
           echo "--- Health check through nginx ---"
           curl -sf http://127.0.0.1:8081/health
@@ -173,7 +176,7 @@ jobs:
           echo "--- Admin login + seed corpus + list docs ---"
           TOKEN=$(curl -sf -X POST http://127.0.0.1:8081/api/v1/auth/login \
             -H "Content-Type: application/json" \
-            -d '{"username":"admin","password":"Admin@123"}' \
+            -d "{\"username\":\"admin\",\"password\":\"$DEMO_ADMIN_PASSWORD\"}" \
             | python3 -c "import sys, json; print(json.load(sys.stdin)['data']['access_token'])")
           curl -sf -X POST http://127.0.0.1:8081/api/v1/documents/seed \
             -H "Authorization: Bearer $TOKEN"

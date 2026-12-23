@@ -2,6 +2,8 @@
 from app.services.documents import seed_corpus
 from app.services.llm import MockProvider
 
+from .conftest import TEST_PASSWORDS
+
 
 def _headers(client, username: str, password: str) -> dict[str, str]:
     res = client.post("/api/v1/auth/login", json={"username": username, "password": password})
@@ -34,7 +36,7 @@ def test_login_and_register_assign_end_user_role(anon_client):
 
 def test_end_user_rbac_boundaries(anon_client, db, settings):
     seed_corpus(db, MockProvider(), settings)
-    h = _headers(anon_client, "enduser", "User@123")
+    h = _headers(anon_client, "enduser", TEST_PASSWORDS["enduser"])
     assert anon_client.get("/api/v1/documents", headers=h).status_code == 200
     assert anon_client.get("/api/v1/analytics/dashboard", headers=h).status_code == 200
     assert anon_client.post("/api/v1/documents/seed", headers=h).status_code == 403
@@ -56,7 +58,7 @@ def test_end_user_rbac_boundaries(anon_client, db, settings):
 
 def test_developer_rbac_boundaries(anon_client, db, settings):
     seed_corpus(db, MockProvider(), settings)
-    h = _headers(anon_client, "developer", "Dev@123")
+    h = _headers(anon_client, "developer", TEST_PASSWORDS["developer"])
     up = anon_client.post("/api/v1/documents/upload", headers=h, files={"file": ("devdoc.txt", b"Dev doc.")})
     assert up.status_code == 201
     doc_id = up.json()["data"]["id"]
@@ -69,7 +71,7 @@ def test_developer_rbac_boundaries(anon_client, db, settings):
 
 
 def test_admin_user_management_and_self_protection(anon_client):
-    h = _headers(anon_client, "admin", "Admin@123")
+    h = _headers(anon_client, "admin", TEST_PASSWORDS["admin"])
     admin_id = anon_client.get("/api/v1/auth/me", headers=h).json()["data"]["id"]
     assert anon_client.get("/api/v1/users", headers=h).status_code == 200
     assert anon_client.get("/api/v1/users/rbac", headers=h).status_code == 200

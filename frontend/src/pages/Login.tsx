@@ -6,10 +6,10 @@ import { Button, Card } from "../components/ui";
 import { errorMessage } from "../services/api";
 import { useAuth } from "../services/auth";
 
-const DEMO_USERS = [
-  { role: "admin", label: "Admin", username: "admin", password: "Admin@123", desc: "Full access, user & RBAC management, delete docs, claim review" },
-  { role: "developer", label: "Developer", username: "developer", password: "Dev@123", desc: "Upload/seed docs, generate, validate, run evaluations, view traces" },
-  { role: "end-user", label: "End User", username: "enduser", password: "User@123", desc: "Browse docs, search, generate & view end-user release notes" },
+const ROLE_HINTS = [
+  { role: "admin", label: "Admin", username: "admin", desc: "Full access, user & RBAC management, delete docs, claim review" },
+  { role: "developer", label: "Developer", username: "developer", desc: "Upload/seed docs, generate, validate, run evaluations, view traces" },
+  { role: "end-user", label: "End User", username: "enduser", desc: "Browse docs, search, generate & view end-user release notes" },
 ] as const;
 
 export default function Login() {
@@ -87,24 +87,28 @@ export default function Login() {
           )}
         </Card>
 
-        <Card title="Demo accounts (roles from requirements)">
+        <Card title="Platform roles (from requirements)">
           <p className="mb-3 text-sm text-muted">
-            Select a role below to fill the sign-in form with the corresponding seeded account from <code>ReleaseNote.audience</code>:
+            Select a role below to fill the username. Passwords are supplied via environment variables (<code>DEMO_*_PASSWORD</code>) and never stored in client code:
           </p>
           <div className="space-y-2">
-            {DEMO_USERS.map((demo) => (
+            {ROLE_HINTS.map((hint) => (
               <button
-                key={demo.role}
+                key={hint.role}
                 type="button"
                 className="w-full rounded-md border border-line bg-bg p-3 text-left transition hover:border-primary"
-                onClick={() => { setMode("login"); setForm({ ...form, username: demo.username, password: demo.password }); }}
+                onClick={() => {
+                  setMode("login");
+                  setForm({ ...form, username: hint.username, password: "" });
+                  document.getElementById("auth-password")?.focus();
+                }}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-sm">{demo.label}</span>
-                  <span className="rounded bg-card px-2 py-0.5 text-xs font-mono text-primary">{demo.role}</span>
+                  <span className="font-semibold text-sm">{hint.label}</span>
+                  <span className="rounded bg-card px-2 py-0.5 text-xs font-mono text-primary">{hint.role}</span>
                 </div>
-                <p className="mt-1 text-xs text-muted">{demo.desc}</p>
-                <p className="mt-1 text-xs font-mono text-muted">{demo.username} / {demo.password}</p>
+                <p className="mt-1 text-xs text-muted">{hint.desc}</p>
+                <p className="mt-1 text-xs font-mono text-muted">username: {hint.username}</p>
               </button>
             ))}
           </div>
