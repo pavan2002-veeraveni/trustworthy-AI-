@@ -1,4 +1,5 @@
 """Environment-based settings. Secrets come only from the environment or an untracked .env."""
+import os
 import secrets
 from functools import lru_cache
 from pathlib import Path
@@ -7,6 +8,19 @@ from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
+
+
+def normalize_database_url(url: str) -> str:
+    """Ensure SQLAlchemy uses psycopg v3 even when hosts (e.g. Neon) supply postgresql://."""
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url[len("postgres://"):]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url[len("postgresql://"):]
+    return url
+
+
+def _default_traces_dir() -> Path:
+    return Path("/tmp/traces") if os.environ.get("VERCEL") else BACKEND_DIR / "traces"
 
 
 class Settings(BaseSettings):
@@ -33,8 +47,12 @@ class Settings(BaseSettings):
     demo_admin_password: SecretStr | None = None
     demo_developer_password: SecretStr | None = None
     demo_enduser_password: SecretStr | None = None
-    traces_dir: Path = BACKEND_DIR / "traces"
+    traces_dir: Path = Field(default_factory=_default_traces_dir)
     corpus_dir: Path = BACKEND_DIR / "corpus"
+
+    @property
+    def sqlalchemy_database_url(self) -> str:
+        return normalize_database_url(self.database_url)
 
     @property
     def resolved_provider(self) -> str:
