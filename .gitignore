@@ -9,3 +9,6 @@ node_modules/
 dist/
 *.db
 backend/traces/*.json
+
+.vercel
+.env*
