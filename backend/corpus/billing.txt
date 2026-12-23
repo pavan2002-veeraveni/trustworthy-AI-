@@ -1,0 +1,1 @@
+Billing admins can download invoices as PDF files from the billing page. Seats are billed monthly or annually. Adding a member mid-cycle creates a prorated charge on the next invoice. Deactivated members stop being billed at the next renewal. Guests with Viewer access are free.

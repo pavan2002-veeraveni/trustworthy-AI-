@@ -1,0 +1,171 @@
+{
+  "generation_id": "0105e577-6741-43cd-a7f1-c1c968262fb3",
+  "request_id": "4271c499-f746-4f74-99a4-41621042c305",
+  "timestamp": "2026-12-23T09:50:57.585689+00:00",
+  "provider": "mock",
+  "simulated": true,
+  "model_name": "mock-extractive-v1",
+  "retrieved_chunk_ids": [
+    "slack#0",
+    "search#0",
+    "csv-export#0",
+    "calendar-sync#0"
+  ],
+  "generation_attempts": 1,
+  "validation_results": [
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "citation_ok": true,
+      "grounding_ok": null,
+      "accepted": true,
+      "errors": [],
+      "grounding": [],
+      "id": "a6ccb447-f8c4-4499-9405-32b73f4cb690",
+      "created_at": "2026-12-23 09:50:57.593346+00:00",
+      "updated_at": "2026-12-23 09:50:57.593347+00:00"
+    }
+  ],
+  "repair_history": [],
+  "citation_verification": [
+    {
+      "attempt": 1,
+      "ok": true
+    }
+  ],
+  "critic_decisions": [],
+  "final_status": "accepted",
+  "failure_reason": null,
+  "steps": [
+    {
+      "step": 1,
+      "agent": "retriever",
+      "status": "ok",
+      "input": {
+        "query": "Integration approval. Approving integrations and private project updates",
+        "top_k": 4
+      },
+      "output": {
+        "chunk_ids": [
+          "slack#0",
+          "search#0",
+          "csv-export#0",
+          "calendar-sync#0"
+        ],
+        "scores": [
+          0.3038,
+          0.2208,
+          0.1313,
+          0.127
+        ]
+      },
+      "error": null,
+      "duration_ms": 2.54,
+      "id": "f7698db9-a202-4e8e-85eb-fd83d933c306",
+      "created_at": "2026-12-23 15:20:57.588950+05:30",
+      "updated_at": "2026-12-23 15:20:57.588952+05:30"
+    },
+    {
+      "step": 2,
+      "agent": "generator",
+      "status": "ok",
+      "input": {
+        "attempt": 1,
+        "messages": [
+          {
+            "role": "user",
+            "content": "REQUEST: {\"title\": \"Integration approval\", \"audience\": \"admin\", \"request\": \"Approving integrations and private project updates\", \"context\": \"\"}\nEVIDENCE:\n<chunk id=\"slack#0\">The Slack integration posts task updates to a chosen channel. Users can create a task from any Slack message using the message menu. The /nimbus command searches tasks without leaving Slack. Admins must approve the app before members can connect it. Private project updates are never posted to public channels.</chunk>\n<chunk id=\"search#0\">Search now covers task titles, descriptions, comments and attachment file names. Results can be filtered by project, assignee, label and date. Search supports exact phrases in double quotes. New content appears in search results within 30 seconds. Recent searches are stored for 14 days.</chunk>\n<chunk id=\"csv-export#0\">Project exports can now be generated as CSV or JSON files. Exports larger than 10000 tasks run in the background and send an email with a download link. Download links expire after 72 hours. Only project admins and workspace admins can export a project. Attachments are not included in exports.</chunk>\n<chunk id=\"calendar-sync#0\">Two-way calendar sync is available for Google Calendar and Outlook. Tasks with due dates appear as all-day events. Moving an event in the calendar updates the task due date. Sync runs every 5 minutes. Users connect a calendar from the Integrations page.</chunk>"
+          }
+        ]
+      },
+      "output": {
+        "raw_output": "{\"title\": \"Integration approval\", \"audience\": \"admin\", \"summary\": \"Private project updates are never posted to public channels. The Slack integration posts task updates to a chosen channel.\", \"changes\": [\"Private project updates are never posted to public channels. [slack#0]\", \"The Slack integration posts task updates to a chosen channel. [slack#0]\", \"Users can create a task from any Slack message using the message menu. [slack#0]\", \"Customers report noticeably faster onboarding across global teams. [slack#0]\"], \"breaking\": false, \"citations\": [\"slack#0\"]}",
+        "provider": "mock",
+        "model": "mock-extractive-v1",
+        "temperature": 0.3
+      },
+      "error": null,
+      "duration_ms": 1.69,
+      "id": "1b36bdbc-6eb2-49f4-b83f-b414d4551a48",
+      "created_at": "2026-12-23 15:20:57.590679+05:30",
+      "updated_at": "2026-12-23 15:20:57.590681+05:30"
+    },
+    {
+      "step": 3,
+      "agent": "schema_validator",
+      "status": "ok",
+      "input": {
+        "attempt": 1
+      },
+      "output": {
+        "errors": []
+      },
+      "error": null,
+      "duration_ms": 1.41,
+      "id": "91c711d3-e52f-4174-a0ab-fc8ad4606f1f",
+      "created_at": "2026-12-23 15:20:57.592030+05:30",
+      "updated_at": "2026-12-23 15:20:57.592031+05:30"
+    },
+    {
+      "step": 4,
+      "agent": "citation_validator",
+      "status": "ok",
+      "input": {
+        "allowed_ids": [
+          "slack#0",
+          "search#0",
+          "csv-export#0",
+          "calendar-sync#0"
+        ]
+      },
+      "output": {
+        "errors": [],
+        "evidence_map": [
+          {
+            "change": "Private project updates are never posted to public channels.",
+            "citations": [
+              "slack#0"
+            ]
+          },
+          {
+            "change": "The Slack integration posts task updates to a chosen channel.",
+            "citations": [
+              "slack#0"
+            ]
+          },
+          {
+            "change": "Users can create a task from any Slack message using the message menu.",
+            "citations": [
+              "slack#0"
+            ]
+          },
+          {
+            "change": "Customers report noticeably faster onboarding across global teams.",
+            "citations": [
+              "slack#0"
+            ]
+          }
+        ]
+      },
+      "error": null,
+      "duration_ms": 0.58,
+      "id": "1045f895-8bda-473d-b083-617f8116bff5",
+      "created_at": "2026-12-23 15:20:57.592602+05:30",
+      "updated_at": "2026-12-23 15:20:57.592603+05:30"
+    },
+    {
+      "step": 5,
+      "agent": "orchestrator",
+      "status": "ok",
+      "input": {},
+      "output": {
+        "final_status": "accepted"
+      },
+      "error": null,
+      "duration_ms": 2.17,
+      "id": "7b63b826-9ced-4e4c-b155-2225ffb6b094",
+      "created_at": "2026-12-23 15:20:57.594786+05:30",
+      "updated_at": "2026-12-23 15:20:57.594787+05:30"
+    }
+  ]
+}

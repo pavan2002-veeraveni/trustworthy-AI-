@@ -1,0 +1,1 @@
+Two-way calendar sync is available for Google Calendar and Outlook. Tasks with due dates appear as all-day events. Moving an event in the calendar updates the task due date. Sync runs every 5 minutes. Users connect a calendar from the Integrations page.

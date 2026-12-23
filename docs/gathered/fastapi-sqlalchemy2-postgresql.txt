@@ -1,0 +1,14 @@
+FastAPI, SQLAlchemy 2.0, and PostgreSQL Production Best Practices
+
+Production Python APIs built on FastAPI, SQLAlchemy 2.0, PostgreSQL, and Alembic rely on careful connection management, safe migrations, and least-privilege security.
+
+Connection pooling and lifecycle:
+Configure explicit pool_size, max_overflow, pool_timeout, and pool_recycle values matched to worker count and PostgreSQL max_connections. Enable pool_pre_ping=True so stale or dropped database connections are detected automatically. Use SQLAlchemy 2.0 session factories with expire_on_commit=False to avoid unintended lazy-loading errors after commit, and use FastAPI lifespan context managers to initialize and cleanly dispose engines on shutdown.
+
+Migrations and operations:
+Use Alembic with dynamic DATABASE_URL values loaded from environment variables. Avoid racing auto-migrations across multiple container replicas on startup; run migrations as a dedicated pre-deploy step or job. Keep schema changes backward compatible across deployments (add column, dual-write, backfill, then remove old column). Use pagination on all list endpoints, explicit eager loading (selectinload or joinedload) to avoid N+1 queries, and PostgreSQL statement_timeout limits to protect connection pools.
+
+Security guidelines:
+Connect applications using a dedicated least-privilege PostgreSQL role rather than the postgres superuser. Always enforce TLS (ssl=require) on remote database connections. Use SQLAlchemy ORM/Core parameterization exclusively and never interpolate user input into raw SQL strings. Validate all external payloads with Pydantic v2 and keep secrets in environment variables or secret managers rather than source control.
+
+Source references: FastAPI, SQLAlchemy 2.0, and PostgreSQL production deployment guidelines.

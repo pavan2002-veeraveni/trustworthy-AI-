@@ -1,0 +1,1 @@
+The v1 REST API has been removed in release 5.0. This is a breaking change for integrations that still call /api/v1 paths. Developers must migrate to the /api/v2 endpoints. The v2 task object renames the assignee field to assignees and returns a list. Old v1 tokens continue to work with v2 endpoints.

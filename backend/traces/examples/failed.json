@@ -1,0 +1,544 @@
+{
+  "generation_id": "670ca3b8-f1de-4488-8f91-492907fbc321",
+  "request_id": "083ce346-cc92-496e-84da-6e465d31f706",
+  "timestamp": "2026-12-23T09:50:58.975871+00:00",
+  "provider": "mock",
+  "simulated": true,
+  "model_name": "mock-extractive-v1",
+  "retrieved_chunk_ids": [
+    "sso#0",
+    "api-rate-limits#0",
+    "data-residency#0",
+    "attachments#0"
+  ],
+  "generation_attempts": 3,
+  "validation_results": [
+    {
+      "attempt": 1,
+      "schema_ok": false,
+      "citation_ok": null,
+      "grounding_ok": null,
+      "accepted": false,
+      "errors": [
+        {
+          "field": "title",
+          "type": "string_too_long",
+          "message": "String should have at most 80 characters"
+        }
+      ],
+      "grounding": [],
+      "id": "ec61fe1c-b5a0-4bfc-bd4e-0e23d19e4a3a",
+      "created_at": "2026-12-23 15:20:58.983623+05:30",
+      "updated_at": "2026-12-23 15:20:58.983624+05:30"
+    },
+    {
+      "attempt": 2,
+      "schema_ok": false,
+      "citation_ok": null,
+      "grounding_ok": null,
+      "accepted": false,
+      "errors": [
+        {
+          "field": "title",
+          "type": "string_too_long",
+          "message": "String should have at most 80 characters"
+        }
+      ],
+      "grounding": [],
+      "id": "f6f30703-54bb-466c-b037-32eed4932769",
+      "created_at": "2026-12-23 15:20:58.988395+05:30",
+      "updated_at": "2026-12-23 15:20:58.988397+05:30"
+    },
+    {
+      "attempt": 3,
+      "schema_ok": true,
+      "citation_ok": true,
+      "grounding_ok": false,
+      "accepted": false,
+      "errors": [
+        {
+          "field": "changes.3",
+          "type": "unsupported",
+          "message": "claim 'Customers report noticeably faster onboarding across global teams.' is UNSUPPORTED by the cited evidence"
+        }
+      ],
+      "grounding": [
+        {
+          "field": "summary",
+          "text": "SSO is available on the Enterprise plan only.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "summary",
+          "text": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "changes.0",
+          "text": "SSO is available on the Enterprise plan only.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "changes.1",
+          "text": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "changes.2",
+          "text": "Admins can require SSO for all members from the Security settings page.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "changes.3",
+          "text": "Customers report noticeably faster onboarding across global teams.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "UNSUPPORTED",
+          "reason": "not found in the cited chunks"
+        }
+      ],
+      "id": "ad610610-1051-480d-bdd9-90b0e4d1ae1b",
+      "created_at": "2026-12-23 09:50:58.995594+00:00",
+      "updated_at": "2026-12-23 09:50:58.995595+00:00"
+    }
+  ],
+  "repair_history": [
+    {
+      "attempt": 1,
+      "trigger": "validation",
+      "validation_error": "title: String should have at most 80 characters",
+      "instruction": "Validation failed -> title: String should have at most 80 characters. Fix ONLY these fields: title; keep the other fields unchanged. Return the complete JSON object.",
+      "regenerated_output": "{\"audience\": \"admin\", \"summary\": \"SSO is available on the Enterprise plan only. Single sign-on supports SAML 2.0 and OpenID Connect providers.\", \"changes\": [\"SSO is available on the Enterprise plan only. [sso#0]\", \"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"Customers report noticeably faster onboarding across global teams. [sso#0]\"], \"breaking\": false, \"citations\": [\"sso#0\"], \"title\": \"Enterprise plan - a comprehensive overview of everything newEnterprise plan - a comprehensive overview of everything new\"}",
+      "result": "still_invalid",
+      "id": "a83b1773-3ad0-4ba5-9a45-c066aa19f5b8",
+      "created_at": "2026-12-23 15:20:58.984426+05:30",
+      "updated_at": "2026-12-23 15:20:58.989001+05:30"
+    },
+    {
+      "attempt": 2,
+      "trigger": "validation",
+      "validation_error": "title: String should have at most 80 characters",
+      "instruction": "Validation failed -> title: String should have at most 80 characters. Fix ONLY these fields: title; keep the other fields unchanged. Return the complete JSON object.",
+      "regenerated_output": "{\"audience\": \"admin\", \"summary\": \"SSO is available on the Enterprise plan only. Single sign-on supports SAML 2.0 and OpenID Connect providers.\", \"changes\": [\"SSO is available on the Enterprise plan only. [sso#0]\", \"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"Customers report noticeably faster onboarding across global teams. [sso#0]\"], \"breaking\": false, \"citations\": [\"sso#0\"], \"title\": \"Enterprise plan\"}",
+      "result": "still_invalid",
+      "id": "3a7c4a20-6e37-4627-9be3-1648a1a03cf5",
+      "created_at": "2026-12-23 15:20:58.989688+05:30",
+      "updated_at": "2026-12-23 15:20:58.996283+05:30"
+    },
+    {
+      "attempt": 3,
+      "trigger": "validation",
+      "validation_error": "changes.3: claim 'Customers report noticeably faster onboarding across global teams.' is UNSUPPORTED by the cited evidence",
+      "instruction": null,
+      "regenerated_output": null,
+      "result": "exhausted",
+      "id": "e0515d76-dfa8-4506-9f6b-a23cb437faea",
+      "created_at": "2026-12-23 15:20:58.996836+05:30",
+      "updated_at": "2026-12-23 15:20:58.996837+05:30"
+    }
+  ],
+  "citation_verification": [
+    {
+      "attempt": 1,
+      "ok": null
+    },
+    {
+      "attempt": 2,
+      "ok": null
+    },
+    {
+      "attempt": 3,
+      "ok": true
+    }
+  ],
+  "critic_decisions": [],
+  "final_status": "failed",
+  "failure_reason": "no valid output after 3 attempts: changes.3: claim 'Customers report noticeably faster onboarding across global teams.' is UNSUPPORTED by the cited evidence",
+  "steps": [
+    {
+      "step": 1,
+      "agent": "retriever",
+      "status": "ok",
+      "input": {
+        "query": "Enterprise plan. Capabilities available on the Enterprise plan",
+        "top_k": 4
+      },
+      "output": {
+        "chunk_ids": [
+          "sso#0",
+          "api-rate-limits#0",
+          "data-residency#0",
+          "attachments#0"
+        ],
+        "scores": [
+          0.2214,
+          0.1388,
+          0.0988,
+          0.0953
+        ]
+      },
+      "error": null,
+      "duration_ms": 2.9,
+      "id": "2a68261d-e3e8-40d7-b23f-24c1f5400891",
+      "created_at": "2026-12-23 15:20:58.979564+05:30",
+      "updated_at": "2026-12-23 15:20:58.979566+05:30"
+    },
+    {
+      "step": 2,
+      "agent": "generator",
+      "status": "ok",
+      "input": {
+        "attempt": 1,
+        "messages": [
+          {
+            "role": "user",
+            "content": "REQUEST: {\"title\": \"Enterprise plan\", \"audience\": \"admin\", \"request\": \"Capabilities available on the Enterprise plan\", \"context\": \"\"}\nEVIDENCE:\n<chunk id=\"sso#0\">Single sign-on supports SAML 2.0 and OpenID Connect providers. Admins can require SSO for all members from the Security settings page. SSO is available on the Enterprise plan only. Users who already have a password keep it until an admin enforces SSO. Session length can be set between 1 hour and 30 days.</chunk>\n<chunk id=\"api-rate-limits#0\">Nimbus API rate limits changed in version 4.2. Each API token may send 600 requests per minute on the Team plan. Enterprise workspaces may send 3000 requests per minute. Requests over the limit receive HTTP status 429 with a Retry-After header. Rate limit counters reset every 60 seconds. Webhook deliveries do not count against the request limit.</chunk>\n<chunk id=\"data-residency#0\">Enterprise workspaces can choose to store data in the EU or the US. The region is selected when the workspace is created. Moving an existing workspace to another region requires a support request and takes up to 5 business days. Backups remain in the same region as the primary data.</chunk>\n<chunk id=\"attachments#0\">The maximum attachment size is now 250 MB per file on Enterprise and 50 MB on Team. Image attachments show inline previews. Files are scanned for malware before they can be downloaded. Deleted attachments can be restored for 30 days. Storage usage is shown on the workspace billing page.</chunk>"
+          }
+        ]
+      },
+      "output": {
+        "raw_output": "{\"title\": \"Enterprise plan - a comprehensive overview of everything newEnterprise plan - a comprehensive overview of everything new\", \"audience\": \"admin\", \"summary\": \"SSO is available on the Enterprise plan only. Single sign-on supports SAML 2.0 and OpenID Connect providers.\", \"changes\": [\"SSO is available on the Enterprise plan only. [sso#0]\", \"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"Customers report noticeably faster onboarding across global teams. [sso#0]\"], \"breaking\": false, \"citations\": [\"sso#0\"]}",
+        "provider": "mock",
+        "model": "mock-extractive-v1",
+        "temperature": 0.3
+      },
+      "error": null,
+      "duration_ms": 1.77,
+      "id": "3234e994-e90e-40f1-bc9f-b2a88476aae1",
+      "created_at": "2026-12-23 15:20:58.981494+05:30",
+      "updated_at": "2026-12-23 15:20:58.981496+05:30"
+    },
+    {
+      "step": 3,
+      "agent": "schema_validator",
+      "status": "fail",
+      "input": {
+        "attempt": 1
+      },
+      "output": {
+        "errors": [
+          {
+            "field": "title",
+            "type": "string_too_long",
+            "message": "String should have at most 80 characters"
+          }
+        ]
+      },
+      "error": null,
+      "duration_ms": 1.69,
+      "id": "2803cb5d-58c5-490c-bf98-24c36ffcc3bd",
+      "created_at": "2026-12-23 15:20:58.983067+05:30",
+      "updated_at": "2026-12-23 15:20:58.983068+05:30"
+    },
+    {
+      "step": 4,
+      "agent": "repair_agent",
+      "status": "ok",
+      "input": {
+        "errors": [
+          {
+            "field": "title",
+            "type": "string_too_long",
+            "message": "String should have at most 80 characters"
+          }
+        ]
+      },
+      "output": {
+        "instruction": "Validation failed -> title: String should have at most 80 characters. Fix ONLY these fields: title; keep the other fields unchanged. Return the complete JSON object."
+      },
+      "error": null,
+      "duration_ms": 1.99,
+      "id": "d0da6cf7-c1bf-4261-86f1-1509cd1efe29",
+      "created_at": "2026-12-23 15:20:58.985067+05:30",
+      "updated_at": "2026-12-23 15:20:58.985069+05:30"
+    },
+    {
+      "step": 5,
+      "agent": "generator",
+      "status": "ok",
+      "input": {
+        "attempt": 2,
+        "messages": [
+          {
+            "role": "user",
+            "content": "REQUEST: {\"title\": \"Enterprise plan\", \"audience\": \"admin\", \"request\": \"Capabilities available on the Enterprise plan\", \"context\": \"\"}\nEVIDENCE:\n<chunk id=\"sso#0\">Single sign-on supports SAML 2.0 and OpenID Connect providers. Admins can require SSO for all members from the Security settings page. SSO is available on the Enterprise plan only. Users who already have a password keep it until an admin enforces SSO. Session length can be set between 1 hour and 30 days.</chunk>\n<chunk id=\"api-rate-limits#0\">Nimbus API rate limits changed in version 4.2. Each API token may send 600 requests per minute on the Team plan. Enterprise workspaces may send 3000 requests per minute. Requests over the limit receive HTTP status 429 with a Retry-After header. Rate limit counters reset every 60 seconds. Webhook deliveries do not count against the request limit.</chunk>\n<chunk id=\"data-residency#0\">Enterprise workspaces can choose to store data in the EU or the US. The region is selected when the workspace is created. Moving an existing workspace to another region requires a support request and takes up to 5 business days. Backups remain in the same region as the primary data.</chunk>\n<chunk id=\"attachments#0\">The maximum attachment size is now 250 MB per file on Enterprise and 50 MB on Team. Image attachments show inline previews. Files are scanned for malware before they can be downloaded. Deleted attachments can be restored for 30 days. Storage usage is shown on the workspace billing page.</chunk>"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"title\": \"Enterprise plan - a comprehensive overview of everything newEnterprise plan - a comprehensive overview of everything new\", \"audience\": \"admin\", \"summary\": \"SSO is available on the Enterprise plan only. Single sign-on supports SAML 2.0 and OpenID Connect providers.\", \"changes\": [\"SSO is available on the Enterprise plan only. [sso#0]\", \"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"Customers report noticeably faster onboarding across global teams. [sso#0]\"], \"breaking\": false, \"citations\": [\"sso#0\"]}"
+          },
+          {
+            "role": "user",
+            "content": "Validation failed -> title: String should have at most 80 characters. Fix ONLY these fields: title; keep the other fields unchanged. Return the complete JSON object."
+          }
+        ]
+      },
+      "output": {
+        "raw_output": "{\"title\": \"Enterprise plan - a comprehensive overview of everything newEnterprise plan - a comprehensive overview of everything new\", \"audience\": \"admin\", \"summary\": \"SSO is available on the Enterprise plan only. Single sign-on supports SAML 2.0 and OpenID Connect providers.\", \"changes\": [\"SSO is available on the Enterprise plan only. [sso#0]\", \"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"Users who already have a password keep it until an admin enforces SSO. [sso#0]\"], \"breaking\": false, \"citations\": [\"sso#0\"]}",
+        "provider": "mock",
+        "model": "mock-extractive-v1",
+        "temperature": 0.3
+      },
+      "error": null,
+      "duration_ms": 1.3,
+      "id": "44140967-eaa4-4a2c-8c44-d1e62e28cf38",
+      "created_at": "2026-12-23 15:20:58.986405+05:30",
+      "updated_at": "2026-12-23 15:20:58.986406+05:30"
+    },
+    {
+      "step": 6,
+      "agent": "schema_validator",
+      "status": "fail",
+      "input": {
+        "attempt": 2
+      },
+      "output": {
+        "errors": [
+          {
+            "field": "title",
+            "type": "string_too_long",
+            "message": "String should have at most 80 characters"
+          }
+        ]
+      },
+      "error": null,
+      "duration_ms": 1.44,
+      "id": "6d80251c-bfa9-4ef5-8dc8-b397a8f7f6a4",
+      "created_at": "2026-12-23 15:20:58.987805+05:30",
+      "updated_at": "2026-12-23 15:20:58.987806+05:30"
+    },
+    {
+      "step": 7,
+      "agent": "repair_agent",
+      "status": "ok",
+      "input": {
+        "errors": [
+          {
+            "field": "title",
+            "type": "string_too_long",
+            "message": "String should have at most 80 characters"
+          }
+        ]
+      },
+      "output": {
+        "instruction": "Validation failed -> title: String should have at most 80 characters. Fix ONLY these fields: title; keep the other fields unchanged. Return the complete JSON object."
+      },
+      "error": null,
+      "duration_ms": 2.51,
+      "id": "9c979143-f673-43db-8fca-920abd8efae6",
+      "created_at": "2026-12-23 15:20:58.990300+05:30",
+      "updated_at": "2026-12-23 15:20:58.990301+05:30"
+    },
+    {
+      "step": 8,
+      "agent": "generator",
+      "status": "ok",
+      "input": {
+        "attempt": 3,
+        "messages": [
+          {
+            "role": "user",
+            "content": "REQUEST: {\"title\": \"Enterprise plan\", \"audience\": \"admin\", \"request\": \"Capabilities available on the Enterprise plan\", \"context\": \"\"}\nEVIDENCE:\n<chunk id=\"sso#0\">Single sign-on supports SAML 2.0 and OpenID Connect providers. Admins can require SSO for all members from the Security settings page. SSO is available on the Enterprise plan only. Users who already have a password keep it until an admin enforces SSO. Session length can be set between 1 hour and 30 days.</chunk>\n<chunk id=\"api-rate-limits#0\">Nimbus API rate limits changed in version 4.2. Each API token may send 600 requests per minute on the Team plan. Enterprise workspaces may send 3000 requests per minute. Requests over the limit receive HTTP status 429 with a Retry-After header. Rate limit counters reset every 60 seconds. Webhook deliveries do not count against the request limit.</chunk>\n<chunk id=\"data-residency#0\">Enterprise workspaces can choose to store data in the EU or the US. The region is selected when the workspace is created. Moving an existing workspace to another region requires a support request and takes up to 5 business days. Backups remain in the same region as the primary data.</chunk>\n<chunk id=\"attachments#0\">The maximum attachment size is now 250 MB per file on Enterprise and 50 MB on Team. Image attachments show inline previews. Files are scanned for malware before they can be downloaded. Deleted attachments can be restored for 30 days. Storage usage is shown on the workspace billing page.</chunk>"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"title\": \"Enterprise plan - a comprehensive overview of everything newEnterprise plan - a comprehensive overview of everything new\", \"audience\": \"admin\", \"summary\": \"SSO is available on the Enterprise plan only. Single sign-on supports SAML 2.0 and OpenID Connect providers.\", \"changes\": [\"SSO is available on the Enterprise plan only. [sso#0]\", \"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"Customers report noticeably faster onboarding across global teams. [sso#0]\"], \"breaking\": false, \"citations\": [\"sso#0\"]}"
+          },
+          {
+            "role": "user",
+            "content": "Validation failed -> title: String should have at most 80 characters. Fix ONLY these fields: title; keep the other fields unchanged. Return the complete JSON object."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"audience\": \"admin\", \"summary\": \"SSO is available on the Enterprise plan only. Single sign-on supports SAML 2.0 and OpenID Connect providers.\", \"changes\": [\"SSO is available on the Enterprise plan only. [sso#0]\", \"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"Customers report noticeably faster onboarding across global teams. [sso#0]\"], \"breaking\": false, \"citations\": [\"sso#0\"], \"title\": \"Enterprise plan - a comprehensive overview of everything newEnterprise plan - a comprehensive overview of everything new\"}"
+          },
+          {
+            "role": "user",
+            "content": "Validation failed -> title: String should have at most 80 characters. Fix ONLY these fields: title; keep the other fields unchanged. Return the complete JSON object."
+          }
+        ]
+      },
+      "output": {
+        "raw_output": "{\"title\": \"Enterprise plan\", \"audience\": \"admin\", \"summary\": \"SSO is available on the Enterprise plan only. Single sign-on supports SAML 2.0 and OpenID Connect providers.\", \"changes\": [\"SSO is available on the Enterprise plan only. [sso#0]\", \"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"Users who already have a password keep it until an admin enforces SSO. [sso#0]\"], \"breaking\": false, \"citations\": [\"sso#0\"]}",
+        "provider": "mock",
+        "model": "mock-extractive-v1",
+        "temperature": 0.3
+      },
+      "error": null,
+      "duration_ms": 1.26,
+      "id": "9be5dbc1-8cda-474b-8077-0f3c65983329",
+      "created_at": "2026-12-23 15:20:58.991625+05:30",
+      "updated_at": "2026-12-23 15:20:58.991626+05:30"
+    },
+    {
+      "step": 9,
+      "agent": "schema_validator",
+      "status": "ok",
+      "input": {
+        "attempt": 3
+      },
+      "output": {
+        "errors": []
+      },
+      "error": null,
+      "duration_ms": 1.46,
+      "id": "079f66e3-5b0d-491f-9f2b-290bb0cf81b6",
+      "created_at": "2026-12-23 15:20:58.993037+05:30",
+      "updated_at": "2026-12-23 15:20:58.993039+05:30"
+    },
+    {
+      "step": 10,
+      "agent": "citation_validator",
+      "status": "ok",
+      "input": {
+        "allowed_ids": [
+          "sso#0",
+          "api-rate-limits#0",
+          "data-residency#0",
+          "attachments#0"
+        ]
+      },
+      "output": {
+        "errors": [],
+        "evidence_map": [
+          {
+            "change": "SSO is available on the Enterprise plan only.",
+            "citations": [
+              "sso#0"
+            ]
+          },
+          {
+            "change": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+            "citations": [
+              "sso#0"
+            ]
+          },
+          {
+            "change": "Admins can require SSO for all members from the Security settings page.",
+            "citations": [
+              "sso#0"
+            ]
+          },
+          {
+            "change": "Customers report noticeably faster onboarding across global teams.",
+            "citations": [
+              "sso#0"
+            ]
+          }
+        ]
+      },
+      "error": null,
+      "duration_ms": 0.62,
+      "id": "2fee247f-56b5-4031-a6c4-908b6430497b",
+      "created_at": "2026-12-23 15:20:58.993630+05:30",
+      "updated_at": "2026-12-23 15:20:58.993631+05:30"
+    },
+    {
+      "step": 11,
+      "agent": "grounding_verifier",
+      "status": "fail",
+      "input": {
+        "claims": 6,
+        "judge": "rule_judge"
+      },
+      "output": {
+        "results": [
+          {
+            "field": "summary",
+            "text": "SSO is available on the Enterprise plan only.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "summary",
+            "text": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "changes.0",
+            "text": "SSO is available on the Enterprise plan only.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "changes.1",
+            "text": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "changes.2",
+            "text": "Admins can require SSO for all members from the Security settings page.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "changes.3",
+            "text": "Customers report noticeably faster onboarding across global teams.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "UNSUPPORTED",
+            "reason": "not found in the cited chunks"
+          }
+        ]
+      },
+      "error": null,
+      "duration_ms": 1.15,
+      "id": "20453c68-b979-44d3-af67-35dde7ebd7da",
+      "created_at": "2026-12-23 15:20:58.994840+05:30",
+      "updated_at": "2026-12-23 15:20:58.994842+05:30"
+    },
+    {
+      "step": 12,
+      "agent": "orchestrator",
+      "status": "fail",
+      "input": {},
+      "output": {
+        "final_status": "failed"
+      },
+      "error": "no valid output after 3 attempts: changes.3: claim 'Customers report noticeably faster onboarding across global teams.' is UNSUPPORTED by the cited evidence",
+      "duration_ms": 3.86,
+      "id": "e164a96e-9f2b-4914-9b2c-94e5d2fa46f2",
+      "created_at": "2026-12-23 15:20:58.998757+05:30",
+      "updated_at": "2026-12-23 15:20:58.998758+05:30"
+    }
+  ]
+}

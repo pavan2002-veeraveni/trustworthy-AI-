@@ -1,0 +1,1 @@
+Board views with more than 1000 tasks now load about 40 percent faster because cards are rendered only when visible. The timeline view loads dependencies on demand. Browser memory use on large boards has been reduced. Internet Explorer is no longer supported.

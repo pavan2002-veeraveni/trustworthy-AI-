@@ -1,0 +1,13 @@
+Pydantic v2 Structured Outputs and Validation Repair Loop Best Practices
+
+Production LLM extraction pipelines benefit from a three-tier defense strategy:
+1. Constrained decoding: Enforce JSON schema compliance at the provider API level to eliminate syntax errors.
+2. Pydantic v2 parsing and semantic validation: Validate JSON with model_validate_json() and use @model_validator(mode="after") for cross-field business rules that JSON schemas alone cannot express (such as date ranges or foreign-key integrity).
+3. Bounded self-correction loop: On ValidationError, send compact, structured error locations and messages back to the LLM instead of dumping full Python tracebacks.
+
+Key engineering recommendations:
+Use explicit optional types (T | None = None) and descriptive Field(description="...") annotations so models clearly understand constraints. Apply strict typing (StrictStr, StrictInt, or ConfigDict(strict=True)) when implicit coercion is undesirable. Pre-clean markdown code fences and surrounding prose before parsing JSON.
+
+Cap repair retries strictly at 2 retries (3 total drafts). If a model cannot resolve a validation error within two targeted feedback turns, further retries rarely succeed and mainly increase latency and cost; fail cleanly with a structured error or route to human review. Track which fields trigger validation errors most frequently so prompt wording and schema descriptions can be improved. Ecosystem libraries such as Instructor and Pydantic AI package these retry and schema patterns cleanly.
+
+Source references: Pydantic v2 structured output and LLM repair loop engineering guides (2024-2026).

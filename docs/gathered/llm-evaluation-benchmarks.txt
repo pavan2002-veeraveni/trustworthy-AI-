@@ -1,0 +1,16 @@
+LLM Hallucination Evaluation Frameworks, Benchmarks, and LLM-as-a-Judge
+
+Evaluating generative AI reliability requires separating retrieval quality from generation faithfulness and combining automated metrics with human oversight.
+
+Key evaluation frameworks:
+RAGAS evaluates RAG pipelines component-wise using Faithfulness (whether claims are grounded in retrieved context), Answer Relevance, Context Precision, and Context Recall. TruLens uses the RAG Triad of Context Relevance, Groundedness, and Answer Relevance via feedback functions. DeepEval offers unit-test style metrics for hallucination, bias, and toxicity.
+
+Academic benchmarks:
+HaluEval provides thousands of faithful and hallucinated examples to test fabrication detection. TruthfulQA measures resistance to common human falsehoods and misconceptions. SelfCheckGPT and FACTOR enable reference-free consistency and groundedness audits against source text.
+
+LLM-as-a-Judge best practices:
+Supply the judge with the query, retrieved context, and draft answer, and ask for claim-level verification with chain-of-thought reasoning before emitting a final label. Mitigate known judge biases: position bias (favoring the first choice, mitigated by absolute scoring or order swapping), verbosity bias (favoring longer answers, mitigated by rewarding concise evidence-based answers), and self-model bias (favoring outputs from the same model family, mitigated by using a separate model family as judge).
+
+Combine offline CI/CD evaluation gates on golden datasets with online trace sampling and human spot-checks, because every automated judge is itself fallible.
+
+Source references: Langfuse, RAGAS, TruLens, HaluEval, TruthfulQA, and LLM-as-a-Judge guides.

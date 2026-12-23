@@ -1,0 +1,14 @@
+C2PA Content Provenance and Digital Watermarking Standards
+
+The Coalition for Content Provenance and Authenticity (C2PA), launched in 2021 by founding members including Adobe, Microsoft, Intel, Arm, the BBC, and Truepic, maintains an open technical standard for verifying digital media origin and edit history.
+
+How C2PA Content Credentials work:
+A cryptographically signed data structure called a manifest is embedded directly in media files (images, video, audio, or documents). The manifest records a chain of custody detailing who created the asset, when, which tools were used, and every subsequent edit. If the file is altered after signing, the cryptographic signature breaks, providing tamper-evident verification. Any compliant viewer can verify manifests offline without a central database.
+
+Generative AI transparency support:
+C2PA supports machine-readable classifications (digitalSourceType) distinguishing physical capture, fully AI-generated content, and AI-modified media. Manifests can also disclose model parameters, input ingredients, and specific regions of interest altered by AI, directly supporting regulatory transparency rules such as Article 50 of the EU AI Act.
+
+Complementing digital watermarks:
+Metadata manifests offer rich structured history but can be stripped by re-encoding or social media compression. Imperceptible digital watermarks embedded directly in pixels, audio frequencies, or text are less detailed but often survive screenshots, resizing, and compression. Combining both C2PA cryptographic manifests and robust digital watermarks provides layered, proactive content provenance.
+
+Source reference: C2PA Specification overview (https://c2pa.org/).

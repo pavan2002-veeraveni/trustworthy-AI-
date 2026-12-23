@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f7f9; --card: #ffffff; --fg: #14181f; --muted: #5d6675; --line: #e3e6eb;
+  --primary: #2563c9; --primary-fg: #ffffff; --ok: #1d8a5a; --bad: #c2453d; --warn: #b7791f;
+}
+.dark {
+  --bg: #0e1116; --card: #171b22; --fg: #e7eaf0; --muted: #98a2b3; --line: #2a313c;
+  --primary: #5b9bf5; --primary-fg: #0b1220; --ok: #43c38a; --bad: #ee7a72; --warn: #e3aa4f;
+}
+@theme inline {
+  --color-bg: var(--bg); --color-card: var(--card); --color-fg: var(--fg); --color-muted: var(--muted);
+  --color-line: var(--line); --color-primary: var(--primary); --color-primary-fg: var(--primary-fg);
+  --color-ok: var(--ok); --color-bad: var(--bad); --color-warn: var(--warn);
+}
+body { @apply bg-bg text-fg antialiased; }
+input, textarea, select {
+  @apply w-full rounded-md border border-line bg-card px-3 py-2 text-sm outline-none focus:border-primary;
+}
+label { @apply mb-1 block text-sm font-medium; }
+th { @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted; }
+td { @apply border-t border-line px-3 py-2 align-top text-sm; }

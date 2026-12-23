@@ -1,0 +1,1 @@
+A daily digest email summarises mentions, assignments and due dates. Users can choose the digest delivery hour in their own time zone. Instant email notifications can be turned off per project. Mentions always appear in the in-app inbox. Notification settings are found under Profile settings.

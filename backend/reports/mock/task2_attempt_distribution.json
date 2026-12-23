@@ -1,0 +1,14 @@
+{
+  "provider": "mock",
+  "model": "mock-extractive-v1",
+  "simulated": true,
+  "data": {
+    "generations": 30,
+    "distribution": {
+      "1": 23,
+      "2": 5,
+      "3": 2,
+      "failed": 0
+    }
+  }
+}

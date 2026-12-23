@@ -1,0 +1,1 @@
+Enterprise workspaces can choose to store data in the EU or the US. The region is selected when the workspace is created. Moving an existing workspace to another region requires a support request and takes up to 5 business days. Backups remain in the same region as the primary data.

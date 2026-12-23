@@ -1,0 +1,1 @@
+Search now covers task titles, descriptions, comments and attachment file names. Results can be filtered by project, assignee, label and date. Search supports exact phrases in double quotes. New content appears in search results within 30 seconds. Recent searches are stored for 14 days.

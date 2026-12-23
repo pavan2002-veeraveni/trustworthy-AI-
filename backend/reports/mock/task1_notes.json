@@ -1,0 +1,394 @@
+{
+  "provider": "mock",
+  "model": "mock-extractive-v1",
+  "simulated": true,
+  "data": {
+    "requested": 20,
+    "schema_valid": 20,
+    "notes": [
+      {
+        "generation_id": "310262d8-aa7c-4092-aaaa-63c423c463eb",
+        "attempts": 1,
+        "note": {
+          "title": "API limits",
+          "audience": "developer",
+          "summary": "Each API token may send 600 requests per minute on the Team plan. Requests over the limit receive HTTP status 429 with a Retry-After header.",
+          "changes": [
+            "Each API token may send 600 requests per minute on the Team plan. [api-rate-limits#0]",
+            "Requests over the limit receive HTTP status 429 with a Retry-After header. [api-rate-limits#0]",
+            "Webhook deliveries do not count against the request limit. [api-rate-limits#0]",
+            "Customers report noticeably faster onboarding across global teams. [api-rate-limits#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "api-rate-limits#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "b37c5685-a499-40a9-8b56-29147f847666",
+        "attempts": 2,
+        "note": {
+          "title": "Signed webhooks",
+          "audience": "developer",
+          "summary": "Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. Failed deliveries are retried 5 times with exponential backoff.",
+          "changes": [
+            "Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. [webhooks#0]",
+            "Failed deliveries are retried 5 times with exponential backoff. [webhooks#0]",
+            "A delivery times out after 10 seconds. [webhooks#0]",
+            "After 3 days of continuous failures the endpoint is disabled and workspace admins receive an email. [webhooks#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "webhooks#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "740d0b34-ed9a-49b0-9472-47d9c16c376f",
+        "attempts": 1,
+        "note": {
+          "title": "SSO enforcement",
+          "audience": "admin",
+          "summary": "Single sign-on supports SAML 2.0 and OpenID Connect providers. Session length can be set between 1 hour and 30 days.",
+          "changes": [
+            "Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]",
+            "Session length can be set between 1 hour and 30 days. [sso#0]",
+            "Admins can require SSO for all members from the Security settings page. [sso#0]",
+            "SSO is available on the Enterprise plan only. [sso#0]",
+            "Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "sso#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "38d5bfdb-8e55-4ba9-a845-e39338ca01b7",
+        "attempts": 1,
+        "note": {
+          "title": "Audit trail",
+          "audience": "admin",
+          "summary": "The audit log records sign-ins, permission changes, exports and token creation. The audit log can be exported as CSV or streamed to an external SIEM system.",
+          "changes": [
+            "The audit log records sign-ins, permission changes, exports and token creation. [audit-log#0]",
+            "The audit log can be exported as CSV or streamed to an external SIEM system. [audit-log#0]",
+            "Events are retained for 365 days on Enterprise and 90 days on Team. [audit-log#0]",
+            "Customers report noticeably faster onboarding across global teams. [audit-log#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "audit-log#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "fbbbf182-754a-44db-88ca-52592831d0dd",
+        "attempts": 1,
+        "note": {
+          "title": "Token expiry",
+          "audience": "developer",
+          "summary": "Personal API tokens now expire after 90 days by default. Admins can set a maximum token lifetime of up to 1 year.",
+          "changes": [
+            "Personal API tokens now expire after 90 days by default. [api-tokens#0]",
+            "Admins can set a maximum token lifetime of up to 1 year. [api-tokens#0]",
+            "Tokens are shown only once at creation time. [api-tokens#0]",
+            "Each token can be limited to read-only scope. [api-tokens#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "api-tokens#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "5417a120-f591-47f9-ac8a-5283e8ac5a2c",
+        "attempts": 2,
+        "note": {
+          "title": "Version 1 removed",
+          "audience": "developer",
+          "summary": "The v1 REST API has been removed in release 5.0. This is a breaking change for integrations that still call /api/v1 paths.",
+          "changes": [
+            "The v1 REST API has been removed in release 5.0. [v1-deprecation#0]",
+            "This is a breaking change for integrations that still call /api/v1 paths. [v1-deprecation#0]",
+            "Developers must migrate to the /api/v2 endpoints. [v1-deprecation#0]",
+            "Old v1 tokens continue to work with v2 endpoints. [v1-deprecation#0]"
+          ],
+          "breaking": true,
+          "citations": [
+            "v1-deprecation#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "b9f86976-cab3-46d5-ac54-329661e083b5",
+        "attempts": 1,
+        "note": {
+          "title": "Cursor pagination",
+          "audience": "developer",
+          "summary": "List endpoints in API v2 use cursor pagination. Offset pagination parameters are no longer accepted.",
+          "changes": [
+            "List endpoints in API v2 use cursor pagination. [pagination#0]",
+            "Offset pagination parameters are no longer accepted. [pagination#0]",
+            "The default page size is 50 items and the maximum is 200 items. [pagination#0]",
+            "Responses include a next_cursor value when more results exist. [pagination#0]"
+          ],
+          "breaking": true,
+          "citations": [
+            "pagination#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "3628c38e-7495-49c9-8126-bfb086bedf2d",
+        "attempts": 2,
+        "note": {
+          "title": "Project exports",
+          "audience": "end-user",
+          "summary": "Exports larger than 10000 tasks run in the background and send an email with a download link. Project exports can now be generated as CSV or JSON files.",
+          "changes": [
+            "Exports larger than 10000 tasks run in the background and send an email with a download link. [csv-export#0]",
+            "Project exports can now be generated as CSV or JSON files. [csv-export#0]",
+            "Download links expire after 72 hours. [csv-export#0]",
+            "Only project admins and workspace admins can export a project. [csv-export#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "csv-export#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "f5971f53-1aeb-43ed-8bed-da6713aa74bd",
+        "attempts": 1,
+        "note": {
+          "title": "Dark theme",
+          "audience": "end-user",
+          "summary": "Dark mode is available in the web app and the desktop app. Custom project colours are adjusted for contrast in dark mode.",
+          "changes": [
+            "Dark mode is available in the web app and the desktop app. [dark-mode#0]",
+            "Custom project colours are adjusted for contrast in dark mode. [dark-mode#0]",
+            "Users can choose Light, Dark or System from Profile settings. [dark-mode#0]",
+            "Printed pages always use the light theme. [dark-mode#0]",
+            "Dark mode is available in the web app and the desktop app. [dark-mode#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "dark-mode#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "e1e87e6b-1eb7-491f-a3fd-ba7606e52d46",
+        "attempts": 1,
+        "note": {
+          "title": "Work offline",
+          "audience": "end-user",
+          "summary": "The mobile app supports offline editing of tasks and comments. Changes made offline sync automatically when the device reconnects.",
+          "changes": [
+            "The mobile app supports offline editing of tasks and comments. [mobile-offline#0]",
+            "Changes made offline sync automatically when the device reconnects. [mobile-offline#0]",
+            "The app keeps the 1501 most recently viewed tasks available offline. [mobile-offline#0]",
+            "Conflicting edits keep the newest change and record the older one in task history. [mobile-offline#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "mobile-offline#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "1d2fc7c1-d077-4daf-8f3a-d2ae42b07b98",
+        "attempts": 1,
+        "note": {
+          "title": "Daily digest",
+          "audience": "end-user",
+          "summary": "A daily digest email summarises mentions, assignments and due dates. Instant email notifications can be turned off per project.",
+          "changes": [
+            "A daily digest email summarises mentions, assignments and due dates. [notifications#0]",
+            "Instant email notifications can be turned off per project. [notifications#0]",
+            "Notification settings are found under Profile settings. [notifications#0]",
+            "Users can choose the digest delivery hour in their own time zone. [notifications#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "notifications#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "f1e46194-ef7d-4ef3-ace0-73adecd13a03",
+        "attempts": 1,
+        "note": {
+          "title": "Better search",
+          "audience": "end-user",
+          "summary": "Search now covers task titles, descriptions, comments and attachment file names. Results can be filtered by project, assignee, label and date.",
+          "changes": [
+            "Search now covers task titles, descriptions, comments and attachment file names. [search#0]",
+            "Results can be filtered by project, assignee, label and date. [search#0]",
+            "New content appears in search results within 30 seconds. [search#0]",
+            "Search supports exact phrases in double quotes. [search#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "search#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "8016d4ab-e431-431c-b4e4-237e1fec3e36",
+        "attempts": 1,
+        "note": {
+          "title": "Project roles",
+          "audience": "admin",
+          "summary": "Projects now have four roles: Owner, Editor, Commenter and Viewer. Only Owners can delete a project or change its members.",
+          "changes": [
+            "Projects now have four roles: Owner, Editor, Commenter and Viewer. [permissions#0]",
+            "Only Owners can delete a project or change its members. [permissions#0]",
+            "Guests can be added as Commenter or Viewer only. [permissions#0]",
+            "Workspace admins can set the default role for new members. [permissions#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "permissions#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "48330eac-6754-445f-9664-b6b3752e391f",
+        "attempts": 3,
+        "note": {
+          "title": "Bigger files",
+          "audience": "end-user",
+          "summary": "The maximum attachment size is now 250 MB per file on Enterprise and 50 MB on Team. Deleted attachments can be restored for 30 days.",
+          "changes": [
+            "The maximum attachment size is now 250 MB per file on Enterprise and 50 MB on Team. [attachments#0]",
+            "Deleted attachments can be restored for 30 days. [attachments#0]",
+            "Image attachments show inline previews. [attachments#0]",
+            "Files are scanned for malware before they can be downloaded. [attachments#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "attachments#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "58b6a426-b226-4900-987b-e55998d15f33",
+        "attempts": 1,
+        "note": {
+          "title": "Automation limits",
+          "audience": "admin",
+          "summary": "Automation runs are listed with success or failure status for 30 days. Automations run actions when a task changes status, becomes overdue or gets a label.",
+          "changes": [
+            "Automation runs are listed with success or failure status for 30 days. [automations#0]",
+            "Automations run actions when a task changes status, becomes overdue or gets a label. [automations#0]",
+            "Each project can have up to 25 active automations on Team and 100 on Enterprise. [automations#0]",
+            "A failing automation is paused after 10 consecutive errors. [automations#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "automations#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "f8cf903d-336c-4baa-86d3-d905371ae080",
+        "attempts": 1,
+        "note": {
+          "title": "Repeating tasks",
+          "audience": "end-user",
+          "summary": "Recurring tasks copy the description, assignees, labels and checklist. Tasks can repeat daily, weekly, monthly or on a custom interval.",
+          "changes": [
+            "Recurring tasks copy the description, assignees, labels and checklist. [recurring-tasks#0]",
+            "Tasks can repeat daily, weekly, monthly or on a custom interval. [recurring-tasks#0]",
+            "The next task is created when the current one is completed. [recurring-tasks#0]",
+            "Comments and attachments are not copied to the next occurrence. [recurring-tasks#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "recurring-tasks#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "9e95a26e-eed0-4ca9-8c13-6f257ff4492b",
+        "attempts": 2,
+        "note": {
+          "title": "Calendar sync",
+          "audience": "end-user",
+          "summary": "Two-way calendar sync is available for Google Calendar and Outlook. Moving an event in the calendar updates the task due date.",
+          "changes": [
+            "Two-way calendar sync is available for Google Calendar and Outlook. [calendar-sync#0]",
+            "Moving an event in the calendar updates the task due date. [calendar-sync#0]",
+            "Tasks with due dates appear as all-day events. [calendar-sync#0]",
+            "Sync runs every 5 minutes. [calendar-sync#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "calendar-sync#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "a6c581b3-6c6c-475c-b0f0-2e4bf690dba1",
+        "attempts": 1,
+        "note": {
+          "title": "Slack app",
+          "audience": "end-user",
+          "summary": "The Slack integration posts task updates to a chosen channel. Users can create a task from any Slack message using the message menu.",
+          "changes": [
+            "The Slack integration posts task updates to a chosen channel. [slack#0]",
+            "Users can create a task from any Slack message using the message menu. [slack#0]",
+            "The /nimbus command searches tasks without leaving Slack. [slack#0]",
+            "Admins must approve the app before members can connect it. [slack#0]",
+            "The Slack integration posts task updates to a chosen channel. [slack#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "slack#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "101f6986-db10-4920-b728-ab5967e241d0",
+        "attempts": 1,
+        "note": {
+          "title": "Data regions",
+          "audience": "admin",
+          "summary": "Enterprise workspaces can choose to store data in the EU or the US. Backups remain in the same region as the primary data.",
+          "changes": [
+            "Enterprise workspaces can choose to store data in the EU or the US. [data-residency#0]",
+            "Backups remain in the same region as the primary data. [data-residency#0]",
+            "The region is selected when the workspace is created. [data-residency#0]",
+            "Moving an existing workspace to another region requires a support request and takes up to 5 business days. [data-residency#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "data-residency#0"
+          ]
+        }
+      },
+      {
+        "generation_id": "e2da4f86-07ba-4e2f-8f53-1047af1a26eb",
+        "attempts": 1,
+        "note": {
+          "title": "Backup policy",
+          "audience": "admin",
+          "summary": "Backups are encrypted with AES-256 and kept for 35 days. Workspace admins can request a restore of a deleted project within 30 days.",
+          "changes": [
+            "Backups are encrypted with AES-256 and kept for 35 days. [backups#0]",
+            "Workspace admins can request a restore of a deleted project within 30 days. [backups#0]",
+            "Workspace data is backed up every 6 hours. [backups#0]",
+            "Customers report noticeably faster onboarding across global teams. [backups#0]"
+          ],
+          "breaking": false,
+          "citations": [
+            "backups#0"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,658 @@
+{
+  "generation_id": "0d9fa38d-e27a-4fcd-ac8c-0870fd1ba60c",
+  "request_id": "73add821-e401-4e61-8fba-ad5e96e540c8",
+  "timestamp": "2026-12-23T09:50:58.373560+00:00",
+  "provider": "mock",
+  "simulated": true,
+  "model_name": "mock-extractive-v1",
+  "retrieved_chunk_ids": [
+    "sso#0",
+    "permissions#0",
+    "backups#0",
+    "data-residency#0"
+  ],
+  "generation_attempts": 2,
+  "validation_results": [
+    {
+      "attempt": 1,
+      "schema_ok": true,
+      "citation_ok": true,
+      "grounding_ok": true,
+      "accepted": false,
+      "errors": [],
+      "grounding": [
+        {
+          "field": "summary",
+          "text": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "summary",
+          "text": "Session length can be set between 1 hour and 30 days.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "changes.0",
+          "text": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "changes.1",
+          "text": "Session length can be set between 1 hour and 30 days.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "changes.2",
+          "text": "Admins can require SSO for all members from the Security settings page.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "changes.3",
+          "text": "SSO is available on the Enterprise plan only.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "changes.4",
+          "text": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        }
+      ],
+      "id": "73601f11-7cfc-42ae-9677-18ff37cffc35",
+      "created_at": "2026-12-23 15:20:58.384175+05:30",
+      "updated_at": "2026-12-23 15:20:58.387183+05:30"
+    },
+    {
+      "attempt": 2,
+      "schema_ok": true,
+      "citation_ok": true,
+      "grounding_ok": true,
+      "accepted": true,
+      "errors": [],
+      "grounding": [
+        {
+          "field": "summary",
+          "text": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "summary",
+          "text": "Session length can be set between 1 hour and 30 days.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "changes.0",
+          "text": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "changes.1",
+          "text": "Session length can be set between 1 hour and 30 days.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "changes.2",
+          "text": "Admins can require SSO for all members from the Security settings page.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        },
+        {
+          "field": "changes.3",
+          "text": "SSO is available on the Enterprise plan only.",
+          "cited_ids": [
+            "sso#0"
+          ],
+          "label": "SUPPORTED",
+          "reason": "restates an evidence sentence"
+        }
+      ],
+      "id": "46488e34-9ea1-4122-8c28-cd4492e70bcf",
+      "created_at": "2026-12-23 09:50:58.394480+00:00",
+      "updated_at": "2026-12-23 09:50:58.394482+00:00"
+    }
+  ],
+  "repair_history": [
+    {
+      "attempt": 1,
+      "trigger": "critic",
+      "validation_error": "changes: two changes say the same thing (replace the duplicate change)",
+      "instruction": "Critic review failed -> changes: two changes say the same thing (replace the duplicate change). Fix ONLY these fields: changes, citations; keep the other fields unchanged. Return the complete JSON object.",
+      "regenerated_output": "{\"title\": \"SSO enforcement\", \"audience\": \"admin\", \"summary\": \"Single sign-on supports SAML 2.0 and OpenID Connect providers. Session length can be set between 1 hour and 30 days.\", \"breaking\": false, \"changes\": [\"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Session length can be set between 1 hour and 30 days. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"SSO is available on the Enterprise plan only. [sso#0]\"], \"citations\": [\"sso#0\"]}",
+      "result": "repaired",
+      "id": "2efe5289-f72f-4641-a59c-d42ae22dd02f",
+      "created_at": "2026-12-23 15:20:58.386970+05:30",
+      "updated_at": "2026-12-23 15:20:58.395178+05:30"
+    }
+  ],
+  "citation_verification": [
+    {
+      "attempt": 1,
+      "ok": true
+    },
+    {
+      "attempt": 2,
+      "ok": true
+    }
+  ],
+  "critic_decisions": [
+    {
+      "verdict": "FAIL",
+      "reasons": [
+        "two changes say the same thing"
+      ],
+      "failed_checks": [
+        "output_quality"
+      ],
+      "suggested_corrections": [
+        "replace the duplicate change"
+      ]
+    },
+    {
+      "verdict": "PASS",
+      "reasons": [],
+      "failed_checks": [],
+      "suggested_corrections": []
+    }
+  ],
+  "final_status": "accepted",
+  "failure_reason": null,
+  "steps": [
+    {
+      "step": 1,
+      "agent": "retriever",
+      "status": "ok",
+      "input": {
+        "query": "SSO enforcement. Requiring single sign-on and session length",
+        "top_k": 4
+      },
+      "output": {
+        "chunk_ids": [
+          "sso#0",
+          "permissions#0",
+          "backups#0",
+          "data-residency#0"
+        ],
+        "scores": [
+          0.3705,
+          0.1103,
+          0.059,
+          0.059
+        ]
+      },
+      "error": null,
+      "duration_ms": 2.99,
+      "id": "fbda4642-b227-40a6-9d8c-9bc59c512c16",
+      "created_at": "2026-12-23 15:20:58.377345+05:30",
+      "updated_at": "2026-12-23 15:20:58.377346+05:30"
+    },
+    {
+      "step": 2,
+      "agent": "generator",
+      "status": "ok",
+      "input": {
+        "attempt": 1,
+        "messages": [
+          {
+            "role": "user",
+            "content": "REQUEST: {\"title\": \"SSO enforcement\", \"audience\": \"admin\", \"request\": \"Requiring single sign-on and session length\", \"context\": \"\"}\nEVIDENCE:\n<chunk id=\"sso#0\">Single sign-on supports SAML 2.0 and OpenID Connect providers. Admins can require SSO for all members from the Security settings page. SSO is available on the Enterprise plan only. Users who already have a password keep it until an admin enforces SSO. Session length can be set between 1 hour and 30 days.</chunk>\n<chunk id=\"permissions#0\">Projects now have four roles: Owner, Editor, Commenter and Viewer. Only Owners can delete a project or change its members. Guests can be added as Commenter or Viewer only. Workspace admins can set the default role for new members. Role changes are recorded in the audit log.</chunk>\n<chunk id=\"backups#0\">Workspace data is backed up every 6 hours. Backups are encrypted with AES-256 and kept for 35 days. Workspace admins can request a restore of a deleted project within 30 days. Restores do not overwrite newer data; they create a copy of the project.</chunk>\n<chunk id=\"data-residency#0\">Enterprise workspaces can choose to store data in the EU or the US. The region is selected when the workspace is created. Moving an existing workspace to another region requires a support request and takes up to 5 business days. Backups remain in the same region as the primary data.</chunk>"
+          }
+        ]
+      },
+      "output": {
+        "raw_output": "{\"title\": \"SSO enforcement\", \"audience\": \"admin\", \"summary\": \"Single sign-on supports SAML 2.0 and OpenID Connect providers. Session length can be set between 1 hour and 30 days.\", \"changes\": [\"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Session length can be set between 1 hour and 30 days. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"SSO is available on the Enterprise plan only. [sso#0]\", \"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\"], \"breaking\": false, \"citations\": [\"sso#0\"]}",
+        "provider": "mock",
+        "model": "mock-extractive-v1",
+        "temperature": 0.3
+      },
+      "error": null,
+      "duration_ms": 2.13,
+      "id": "fee987c0-7e19-4c9a-a31e-022634f2a37c",
+      "created_at": "2026-12-23 15:20:58.379564+05:30",
+      "updated_at": "2026-12-23 15:20:58.379565+05:30"
+    },
+    {
+      "step": 3,
+      "agent": "schema_validator",
+      "status": "ok",
+      "input": {
+        "attempt": 1
+      },
+      "output": {
+        "errors": []
+      },
+      "error": null,
+      "duration_ms": 1.78,
+      "id": "c046f583-3e16-40a9-9e2a-bf0beff1fea4",
+      "created_at": "2026-12-23 15:20:58.381263+05:30",
+      "updated_at": "2026-12-23 15:20:58.381264+05:30"
+    },
+    {
+      "step": 4,
+      "agent": "citation_validator",
+      "status": "ok",
+      "input": {
+        "allowed_ids": [
+          "sso#0",
+          "permissions#0",
+          "backups#0",
+          "data-residency#0"
+        ]
+      },
+      "output": {
+        "errors": [],
+        "evidence_map": [
+          {
+            "change": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+            "citations": [
+              "sso#0"
+            ]
+          },
+          {
+            "change": "Session length can be set between 1 hour and 30 days.",
+            "citations": [
+              "sso#0"
+            ]
+          },
+          {
+            "change": "Admins can require SSO for all members from the Security settings page.",
+            "citations": [
+              "sso#0"
+            ]
+          },
+          {
+            "change": "SSO is available on the Enterprise plan only.",
+            "citations": [
+              "sso#0"
+            ]
+          },
+          {
+            "change": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+            "citations": [
+              "sso#0"
+            ]
+          }
+        ]
+      },
+      "error": null,
+      "duration_ms": 0.65,
+      "id": "813336d3-e54e-42dc-bbad-d7c75ec17f81",
+      "created_at": "2026-12-23 15:20:58.381996+05:30",
+      "updated_at": "2026-12-23 15:20:58.381997+05:30"
+    },
+    {
+      "step": 5,
+      "agent": "grounding_verifier",
+      "status": "ok",
+      "input": {
+        "claims": 7,
+        "judge": "rule_judge"
+      },
+      "output": {
+        "results": [
+          {
+            "field": "summary",
+            "text": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "summary",
+            "text": "Session length can be set between 1 hour and 30 days.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "changes.0",
+            "text": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "changes.1",
+            "text": "Session length can be set between 1 hour and 30 days.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "changes.2",
+            "text": "Admins can require SSO for all members from the Security settings page.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "changes.3",
+            "text": "SSO is available on the Enterprise plan only.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "changes.4",
+            "text": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          }
+        ]
+      },
+      "error": null,
+      "duration_ms": 1.29,
+      "id": "d110877a-01d3-4efb-9bc7-b9f75c7d8017",
+      "created_at": "2026-12-23 15:20:58.383269+05:30",
+      "updated_at": "2026-12-23 15:20:58.383271+05:30"
+    },
+    {
+      "step": 6,
+      "agent": "critic",
+      "status": "fail",
+      "input": {
+        "critique": 1
+      },
+      "output": {
+        "verdict": "FAIL",
+        "reasons": [
+          "two changes say the same thing"
+        ],
+        "failed_checks": [
+          "output_quality"
+        ],
+        "suggested_corrections": [
+          "replace the duplicate change"
+        ]
+      },
+      "error": null,
+      "duration_ms": 2.33,
+      "id": "09e23f3c-7081-4e98-9e5d-8c87ebcffeba",
+      "created_at": "2026-12-23 15:20:58.385586+05:30",
+      "updated_at": "2026-12-23 15:20:58.385588+05:30"
+    },
+    {
+      "step": 7,
+      "agent": "repair_agent",
+      "status": "ok",
+      "input": {
+        "errors": [
+          {
+            "field": "changes",
+            "type": "output_quality",
+            "message": "two changes say the same thing (replace the duplicate change)"
+          }
+        ]
+      },
+      "output": {
+        "instruction": "Critic review failed -> changes: two changes say the same thing (replace the duplicate change). Fix ONLY these fields: changes, citations; keep the other fields unchanged. Return the complete JSON object."
+      },
+      "error": null,
+      "duration_ms": 2.37,
+      "id": "826059ff-efb7-4ff0-bf7a-8f68637cd7a1",
+      "created_at": "2026-12-23 15:20:58.387977+05:30",
+      "updated_at": "2026-12-23 15:20:58.387978+05:30"
+    },
+    {
+      "step": 8,
+      "agent": "generator",
+      "status": "ok",
+      "input": {
+        "attempt": 2,
+        "messages": [
+          {
+            "role": "user",
+            "content": "REQUEST: {\"title\": \"SSO enforcement\", \"audience\": \"admin\", \"request\": \"Requiring single sign-on and session length\", \"context\": \"\"}\nEVIDENCE:\n<chunk id=\"sso#0\">Single sign-on supports SAML 2.0 and OpenID Connect providers. Admins can require SSO for all members from the Security settings page. SSO is available on the Enterprise plan only. Users who already have a password keep it until an admin enforces SSO. Session length can be set between 1 hour and 30 days.</chunk>\n<chunk id=\"permissions#0\">Projects now have four roles: Owner, Editor, Commenter and Viewer. Only Owners can delete a project or change its members. Guests can be added as Commenter or Viewer only. Workspace admins can set the default role for new members. Role changes are recorded in the audit log.</chunk>\n<chunk id=\"backups#0\">Workspace data is backed up every 6 hours. Backups are encrypted with AES-256 and kept for 35 days. Workspace admins can request a restore of a deleted project within 30 days. Restores do not overwrite newer data; they create a copy of the project.</chunk>\n<chunk id=\"data-residency#0\">Enterprise workspaces can choose to store data in the EU or the US. The region is selected when the workspace is created. Moving an existing workspace to another region requires a support request and takes up to 5 business days. Backups remain in the same region as the primary data.</chunk>"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"title\": \"SSO enforcement\", \"audience\": \"admin\", \"summary\": \"Single sign-on supports SAML 2.0 and OpenID Connect providers. Session length can be set between 1 hour and 30 days.\", \"changes\": [\"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Session length can be set between 1 hour and 30 days. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"SSO is available on the Enterprise plan only. [sso#0]\", \"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\"], \"breaking\": false, \"citations\": [\"sso#0\"]}"
+          },
+          {
+            "role": "user",
+            "content": "Critic review failed -> changes: two changes say the same thing (replace the duplicate change). Fix ONLY these fields: changes, citations; keep the other fields unchanged. Return the complete JSON object."
+          }
+        ]
+      },
+      "output": {
+        "raw_output": "{\"title\": \"SSO enforcement\", \"audience\": \"admin\", \"summary\": \"Single sign-on supports SAML 2.0 and OpenID Connect providers. Session length can be set between 1 hour and 30 days.\", \"changes\": [\"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Session length can be set between 1 hour and 30 days. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"SSO is available on the Enterprise plan only. [sso#0]\"], \"breaking\": false, \"citations\": [\"sso#0\"]}",
+        "provider": "mock",
+        "model": "mock-extractive-v1",
+        "temperature": 0.3
+      },
+      "error": null,
+      "duration_ms": 1.52,
+      "id": "e99d75a1-ea9b-4641-a856-66e568b7ba6e",
+      "created_at": "2026-12-23 15:20:58.389521+05:30",
+      "updated_at": "2026-12-23 15:20:58.389522+05:30"
+    },
+    {
+      "step": 9,
+      "agent": "schema_validator",
+      "status": "ok",
+      "input": {
+        "attempt": 2
+      },
+      "output": {
+        "errors": []
+      },
+      "error": null,
+      "duration_ms": 1.89,
+      "id": "bfbb041d-e7b7-4cff-b00a-3414a3a5bf11",
+      "created_at": "2026-12-23 15:20:58.391338+05:30",
+      "updated_at": "2026-12-23 15:20:58.391340+05:30"
+    },
+    {
+      "step": 10,
+      "agent": "citation_validator",
+      "status": "ok",
+      "input": {
+        "allowed_ids": [
+          "sso#0",
+          "permissions#0",
+          "backups#0",
+          "data-residency#0"
+        ]
+      },
+      "output": {
+        "errors": [],
+        "evidence_map": [
+          {
+            "change": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+            "citations": [
+              "sso#0"
+            ]
+          },
+          {
+            "change": "Session length can be set between 1 hour and 30 days.",
+            "citations": [
+              "sso#0"
+            ]
+          },
+          {
+            "change": "Admins can require SSO for all members from the Security settings page.",
+            "citations": [
+              "sso#0"
+            ]
+          },
+          {
+            "change": "SSO is available on the Enterprise plan only.",
+            "citations": [
+              "sso#0"
+            ]
+          }
+        ]
+      },
+      "error": null,
+      "duration_ms": 0.79,
+      "id": "951ef9e8-3ebf-452e-874d-ab00eafb4a60",
+      "created_at": "2026-12-23 15:20:58.392147+05:30",
+      "updated_at": "2026-12-23 15:20:58.392149+05:30"
+    },
+    {
+      "step": 11,
+      "agent": "grounding_verifier",
+      "status": "ok",
+      "input": {
+        "claims": 6,
+        "judge": "rule_judge"
+      },
+      "output": {
+        "results": [
+          {
+            "field": "summary",
+            "text": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "summary",
+            "text": "Session length can be set between 1 hour and 30 days.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "changes.0",
+            "text": "Single sign-on supports SAML 2.0 and OpenID Connect providers.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "changes.1",
+            "text": "Session length can be set between 1 hour and 30 days.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "changes.2",
+            "text": "Admins can require SSO for all members from the Security settings page.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          },
+          {
+            "field": "changes.3",
+            "text": "SSO is available on the Enterprise plan only.",
+            "cited_ids": [
+              "sso#0"
+            ],
+            "label": "SUPPORTED",
+            "reason": "restates an evidence sentence"
+          }
+        ]
+      },
+      "error": null,
+      "duration_ms": 1.24,
+      "id": "9bd3b08e-cf20-4a36-84ad-5ed2d3bbb3b0",
+      "created_at": "2026-12-23 15:20:58.393430+05:30",
+      "updated_at": "2026-12-23 15:20:58.393431+05:30"
+    },
+    {
+      "step": 12,
+      "agent": "critic",
+      "status": "ok",
+      "input": {
+        "critique": 2
+      },
+      "output": {
+        "verdict": "PASS",
+        "reasons": [],
+        "failed_checks": [],
+        "suggested_corrections": []
+      },
+      "error": null,
+      "duration_ms": 3.03,
+      "id": "4c3744f2-bbc4-43b0-9ae3-710e321ee3f2",
+      "created_at": "2026-12-23 15:20:58.396431+05:30",
+      "updated_at": "2026-12-23 15:20:58.396433+05:30"
+    },
+    {
+      "step": 13,
+      "agent": "orchestrator",
+      "status": "ok",
+      "input": {},
+      "output": {
+        "final_status": "accepted"
+      },
+      "error": null,
+      "duration_ms": 2.16,
+      "id": "d8688c8b-ff21-498c-ab12-a623115e852e",
+      "created_at": "2026-12-23 15:20:58.398550+05:30",
+      "updated_at": "2026-12-23 15:20:58.398551+05:30"
+    }
+  ]
+}

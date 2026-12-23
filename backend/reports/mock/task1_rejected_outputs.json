@@ -1,0 +1,84 @@
+{
+  "provider": "mock",
+  "model": "mock-extractive-v1",
+  "simulated": true,
+  "data": [
+    {
+      "generation_id": "b37c5685-a499-40a9-8b56-29147f847666",
+      "attempt": 1,
+      "raw_output": "{\"title\": \"Signed webhooks\", \"audience\": \"developer\", \"summary\": \"Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. Failed deliveries are retried 5 times with exponential backoff.\", \"changes\": [\"Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. [webhooks#0]\"], \"breaking\": false, \"citations\": [\"webhooks#0\"]}",
+      "errors": [
+        {
+          "field": "changes",
+          "type": "too_short",
+          "message": "List should have at least 2 items after validation, not 1"
+        }
+      ]
+    },
+    {
+      "generation_id": "5417a120-f591-47f9-ac8a-5283e8ac5a2c",
+      "attempt": 1,
+      "raw_output": "{\"title\": \"Version 1 removed\", \"audience\": \"developer\", \"summary\": \"The v1 REST API has been removed in release 5.0. This is a breaking change for integrations that still call /api/v1 paths.\", \"changes\": [\"The v1 REST API has been removed in release 5.0. [v1-deprecation#0]\", \"This is a breaking change for integrations that still call /api/v1 paths. [v1-deprecation#0]\", \"Developers must migrate to the /api/v2 endpoints. [v1-deprecation#0]\", \"Old v1 tokens continue to work with v2 endpoints. [v1-deprecation#0]\"], \"citations\": [\"v1-deprecation#0\"]}",
+      "errors": [
+        {
+          "field": "breaking",
+          "type": "missing",
+          "message": "Field required"
+        }
+      ]
+    },
+    {
+      "generation_id": "3628c38e-7495-49c9-8126-bfb086bedf2d",
+      "attempt": 1,
+      "raw_output": "{\"title\": \"Project exports\", \"audience\": \"end-user\", \"summary\": \"Exports larger than 10000 tasks run in the background and send an email with a download link. Project exports can now be generated as CSV or JSON files.\", \"changes\": [\"Exports larger than 10000 tasks run in the background and send an email with a download link. [csv-export#0] [invented-source#9]\", \"Project exports can now be generated as CSV or JSON files. [csv-export#0]\", \"Download links expire after 72 hours. [csv-export#0]\", \"Only project admins and workspace admins can export a project. [csv-export#0]\"], \"breaking\": false, \"citations\": [\"csv-export#0\", \"invented-source#9\"]}",
+      "errors": [
+        {
+          "field": "citations",
+          "type": "unknown_citation",
+          "message": "'invented-source#9' is not one of the retrieved chunk ids"
+        },
+        {
+          "field": "changes.0",
+          "type": "unknown_citation",
+          "message": "'invented-source#9' is not one of the retrieved chunk ids"
+        }
+      ]
+    },
+    {
+      "generation_id": "48330eac-6754-445f-9664-b6b3752e391f",
+      "attempt": 1,
+      "raw_output": "{\"title\": \"Bigger files - a comprehensive overview of everything newBigger files - a comprehensive overview of everything new\", \"audience\": \"end-user\", \"summary\": \"The maximum attachment size is now 250 MB per file on Enterprise and 50 MB on Team. Deleted attachments can be restored for 30 days.\", \"changes\": [\"The maximum attachment size is now 250 MB per file on Enterprise and 50 MB on Team. [attachments#0]\", \"Deleted attachments can be restored for 30 days. [attachments#0]\", \"Image attachments show inline previews. [attachments#0]\", \"Files are scanned for malware before they can be downloaded. [attachments#0]\"], \"breaking\": false, \"citations\": [\"attachments#0\"]}",
+      "errors": [
+        {
+          "field": "title",
+          "type": "string_too_long",
+          "message": "String should have at most 80 characters"
+        }
+      ]
+    },
+    {
+      "generation_id": "48330eac-6754-445f-9664-b6b3752e391f",
+      "attempt": 2,
+      "raw_output": "{\"audience\": \"end-user\", \"summary\": \"The maximum attachment size is now 250 MB per file on Enterprise and 50 MB on Team. Deleted attachments can be restored for 30 days.\", \"changes\": [\"The maximum attachment size is now 250 MB per file on Enterprise and 50 MB on Team. [attachments#0]\", \"Deleted attachments can be restored for 30 days. [attachments#0]\", \"Image attachments show inline previews. [attachments#0]\", \"Files are scanned for malware before they can be downloaded. [attachments#0]\"], \"breaking\": false, \"citations\": [\"attachments#0\"], \"title\": \"Bigger files - a comprehensive overview of everything newBigger files - a comprehensive overview of everything new\"}",
+      "errors": [
+        {
+          "field": "title",
+          "type": "string_too_long",
+          "message": "String should have at most 80 characters"
+        }
+      ]
+    },
+    {
+      "generation_id": "9e95a26e-eed0-4ca9-8c13-6f257ff4492b",
+      "attempt": 1,
+      "raw_output": "{\"title\": \"Calendar sync - a comprehensive overview of everything newCalendar sync - a comprehensive overview of everything new\", \"audience\": \"end-user\", \"summary\": \"Two-way calendar sync is available for Google Calendar and Outlook. Moving an event in the calendar updates the task due date.\", \"changes\": [\"Two-way calendar sync is available for Google Calendar and Outlook. [calendar-sync#0]\", \"Moving an event in the calendar updates the task due date. [calendar-sync#0]\", \"Tasks with due dates appear as all-day events. [calendar-sync#0]\", \"Sync runs every 5 minutes. [calendar-sync#0]\"], \"breaking\": false, \"citations\": [\"calendar-sync#0\"]}",
+      "errors": [
+        {
+          "field": "title",
+          "type": "string_too_long",
+          "message": "String should have at most 80 characters"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "dev-01",
+  "title": "Rate limit update",
+  "audience": "developer",
+  "prompt": "What changed in API rate limits?"
+ },
+ {
+  "id": "dev-02",
+  "title": "Webhook security",
+  "audience": "developer",
+  "prompt": "Announce webhook signing and retries"
+ },
+ {
+  "id": "dev-03",
+  "title": "Single sign-on",
+  "audience": "admin",
+  "prompt": "Summarise SSO support for administrators"
+ },
+ {
+  "id": "dev-04",
+  "title": "Offline mobile",
+  "audience": "end-user",
+  "prompt": "Explain offline editing in the mobile app"
+ },
+ {
+  "id": "dev-05",
+  "title": "Exporting projects",
+  "audience": "end-user",
+  "prompt": "Describe the new CSV and JSON project export"
+ }
+]

@@ -1,0 +1,20 @@
+EU AI Act Timeline and Generative AI / GPAI Obligations (Summary)
+
+The European Union Artificial Intelligence Act (Regulation (EU) 2024/1689) establishes a risk-based legal framework for AI with phased rollout milestones:
+- August 1, 2024: The AI Act officially entered into force.
+- February 2, 2025: Definitions, AI literacy obligations, and bans on unacceptable-risk AI practices took effect.
+- August 2, 2025: Rules for General-Purpose AI (GPAI) model providers became applicable and EU governance bodies (AI Office, AI Board) were established.
+- August 2, 2026: Standard rules, enforcement, and Article 50 transparency obligations began applying.
+- December 2, 2026: Additional prohibitions (such as targeting non-consensual synthetic deepfakes) and transitional marking deadlines for existing generative AI systems applied.
+- 2027-2028: Progressive roll-out for high-risk AI systems, including sector-specific and embedded products.
+
+Risk tiers:
+Unacceptable risk systems (social scoring, behavioral manipulation, exploiting vulnerabilities, most public real-time biometric ID) are prohibited. High-risk systems (critical infrastructure, medical devices, recruitment, education, law enforcement) require risk management, data governance, technical documentation, human oversight, and cybersecurity. Low and minimal risk systems rely mainly on voluntary codes and transparency disclosures.
+
+GPAI provider duties:
+Foundation model providers must maintain up-to-date technical documentation, implement EU copyright compliance policies including a public summary of training content, and provide documentation for downstream deployers. Systemic-risk GPAI models (above high-compute FLOP thresholds) must also perform standardized evaluations, adversarial red-teaming, serious incident reporting, and enhanced cybersecurity.
+
+Generative AI transparency (Article 50):
+AI-generated text, audio, images, and video must be marked in a machine-readable format. Users must be informed when interacting with an AI system unless obvious from context, and public-interest synthetic text or deepfakes require explicit disclosure.
+
+Source reference: European Commission AI Act regulatory timeline (https://europa.eu/).

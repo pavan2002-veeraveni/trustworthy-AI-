@@ -1,0 +1,21 @@
+NIST AI 600-1: Generative Artificial Intelligence Profile (Summary)
+
+Published by the U.S. National Institute of Standards and Technology (NIST) in July 2024, NIST AI 600-1 is a voluntary, cross-sectoral companion profile to the NIST AI Risk Management Framework (AI RMF 1.0 / NIST AI 100-1). It addresses risks that are novel to or amplified by generative AI across the AI value chain, from foundation model developers to third-party deployers.
+
+The profile defines 12 core generative AI risk categories:
+1. CBRN Information or Capabilities: lowering technical barriers to chemical, biological, radiological, or nuclear weapons or hazardous materials.
+2. Confabulation (Hallucination): generating false, misleading, or fabricated information presented as factual truth.
+3. Dangerous, Violent, or Hateful Content: producing content that promotes violence, self-harm, cyberattacks, or illegal acts.
+4. Data Privacy: unauthorized data harvesting, leakage of personally identifiable information (PII), or deanonymization via prompts.
+5. Environmental Impacts: energy consumption, water usage, and carbon footprint from training and inference.
+6. Harmful Bias and Homogenization: amplifying stereotypes or reducing diversity of outputs due to monolithic training data.
+7. Human-AI Configuration Risks: automation bias, over-reliance, or miscalibrated user trust in model outputs.
+8. Information Integrity: large-scale synthetic media, disinformation, and deepfakes that erode public trust.
+9. Intellectual Property Violations: unauthorized ingestion or generation of copyrighted text, code, or likenesses.
+10. Information Security Vulnerabilities: prompt injection, jailbreaking, insecure output handling, and plugin flaws.
+11. Value Chain and Component Integration Risks: reliance on third-party foundation models, APIs, open-weight models, and plugins.
+12. Obscene, Degrading, or Abusive Content: generating explicit or non-consensual degrading material.
+
+Overarching themes include governance updates across third-party liabilities, rigorous pre-deployment testing and red-teaming, content provenance (watermarking and metadata), and transparent incident disclosure. More than 200 suggested actions are organized under the four core AI RMF functions: Govern, Map, Measure, and Manage.
+
+Source references: NIST AI 600-1 (https://www.nist.gov/), companion guidance to NIST AI RMF 1.0.

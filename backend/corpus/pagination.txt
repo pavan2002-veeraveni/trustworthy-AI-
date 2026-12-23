@@ -1,0 +1,1 @@
+List endpoints in API v2 use cursor pagination. The default page size is 50 items and the maximum is 200 items. Responses include a next_cursor value when more results exist. Offset pagination parameters are no longer accepted. Cursors stay valid for 24 hours.

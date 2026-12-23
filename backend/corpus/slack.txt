@@ -1,0 +1,1 @@
+The Slack integration posts task updates to a chosen channel. Users can create a task from any Slack message using the message menu. The /nimbus command searches tasks without leaving Slack. Admins must approve the app before members can connect it. Private project updates are never posted to public channels.

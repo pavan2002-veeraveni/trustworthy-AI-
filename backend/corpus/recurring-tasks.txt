@@ -1,0 +1,1 @@
+Tasks can repeat daily, weekly, monthly or on a custom interval. The next task is created when the current one is completed. Recurring tasks copy the description, assignees, labels and checklist. Comments and attachments are not copied to the next occurrence.

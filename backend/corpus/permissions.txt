@@ -1,0 +1,1 @@
+Projects now have four roles: Owner, Editor, Commenter and Viewer. Only Owners can delete a project or change its members. Guests can be added as Commenter or Viewer only. Workspace admins can set the default role for new members. Role changes are recorded in the audit log.

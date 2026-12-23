@@ -1,0 +1,40 @@
+{
+  "provider": "mock",
+  "model": "mock-extractive-v1",
+  "simulated": true,
+  "data": {
+    "input": {
+      "title": "Invented citation example",
+      "audience": "developer",
+      "summary": "This note deliberately cites a chunk that does not exist anywhere.",
+      "changes": [
+        "A real change. [api-rate-limits#0]",
+        "A fabricated change. [made-up-doc#7]"
+      ],
+      "breaking": false,
+      "citations": [
+        "api-rate-limits#0",
+        "made-up-doc#7"
+      ]
+    },
+    "allowed_ids": [
+      "api-rate-limits#0",
+      "v1-deprecation#0",
+      "api-tokens#0",
+      "billing#0"
+    ],
+    "accepted": false,
+    "errors": [
+      {
+        "field": "citations",
+        "type": "unknown_citation",
+        "message": "'made-up-doc#7' is not one of the retrieved chunk ids"
+      },
+      {
+        "field": "changes.1",
+        "type": "unknown_citation",
+        "message": "'made-up-doc#7' is not one of the retrieved chunk ids"
+      }
+    ]
+  }
+}

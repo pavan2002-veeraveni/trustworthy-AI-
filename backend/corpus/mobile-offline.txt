@@ -1,0 +1,1 @@
+The mobile app supports offline editing of tasks and comments. Changes made offline sync automatically when the device reconnects. The app keeps the 500 most recently viewed tasks available offline. Conflicting edits keep the newest change and record the older one in task history.

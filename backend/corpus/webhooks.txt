@@ -1,0 +1,1 @@
+Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. Failed deliveries are retried 5 times with exponential backoff. A delivery times out after 10 seconds. After 3 days of continuous failures the endpoint is disabled and workspace admins receive an email.

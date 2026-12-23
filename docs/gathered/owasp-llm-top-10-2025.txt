@@ -1,0 +1,25 @@
+OWASP Top 10 for Large Language Model Applications (2025 / v2.0)
+
+Developed under the OWASP GenAI Security Project, the 2025 edition lists the ten most critical security risks for applications built with Large Language Models (LLMs):
+
+LLM01:2025 - Prompt Injection. Malicious user inputs (direct injection / jailbreaking) or hidden instructions in external data such as PDFs, websites, or emails (indirect injection) alter LLM behavior in unintended ways.
+
+LLM02:2025 - Sensitive Information Disclosure. Failure to sanitize responses causes models to reveal confidential data, PII, proprietary logic, or credentials present in training data or context windows.
+
+LLM03:2025 - Supply Chain Vulnerabilities. Compromised third-party components including vulnerable pre-trained models, tainted datasets, malicious plugins, or insecure libraries.
+
+LLM04:2025 - Data and Model Poisoning. Attackers tamper with training, fine-tuning, or embedding data to introduce biases, vulnerabilities, or hidden backdoors.
+
+LLM05:2025 - Improper Output Handling. Insufficient validation or sanitization of LLM outputs passed to downstream components (browsers, APIs, SQL databases, shells), enabling XSS, SQL injection, or remote code execution.
+
+LLM06:2025 - Excessive Agency. Granting LLM agents more tools, permissions, or autonomy than required by least privilege, letting manipulated models execute destructive actions.
+
+LLM07:2025 - System Prompt Leakage. Attackers extract hidden system or developer instructions, helping them reverse-engineer business logic and craft follow-up attacks. Secrets must never be placed in system prompts.
+
+LLM08:2025 - Vector and Embedding Weaknesses. RAG and vector database risks including cross-tenant leakage, embedding inversion, and malicious chunk injection to manipulate retrieval.
+
+LLM09:2025 - Misinformation. Replaces and expands the earlier Overreliance risk: models generate false or fabricated claims (hallucinations) that users or downstream systems trust without verification.
+
+LLM10:2025 - Unbounded Consumption. Uncontrolled token loops, recursive context expansion, or excessive requests cause denial of service or runaway API costs.
+
+Source reference: OWASP GenAI Security Project Top 10 for LLM Applications 2025 (https://owasp.org/).

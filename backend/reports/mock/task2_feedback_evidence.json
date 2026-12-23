@@ -1,0 +1,115 @@
+{
+  "provider": "mock",
+  "model": "mock-extractive-v1",
+  "simulated": true,
+  "data": [
+    {
+      "generation_id": "30a84144-fb74-4e12-9be1-1f5fa6e0a400",
+      "attempt": 1,
+      "trigger": "validation",
+      "validation_error": "changes: List should have at least 2 items after validation, not 1",
+      "instruction": "Validation failed -> changes: List should have at least 2 items after validation, not 1. Fix ONLY these fields: changes, citations; keep the other fields unchanged. Return the complete JSON object.",
+      "regenerated_output": "{\"title\": \"Signed webhooks\", \"audience\": \"developer\", \"summary\": \"Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. Failed deliveries are retried 5 times with exponential backoff.\", \"breaking\": false, \"changes\": [\"Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. [webhooks#0]\", \"Failed deliveries are retried 5 times with exponential backoff. [webhooks#0]\", \"A delivery times out after 10 seconds. [webhooks#0]\", \"After 3 days of continuous failures the endpoint is disabled and workspace admins receive an email. [webhooks#0]\"], \"citations\": [\"webhooks#0\"]}",
+      "result": "repaired",
+      "id": "4a682cf4-5073-4d70-a742-ad97596d9575",
+      "created_at": "2026-12-23 15:20:56.290086+05:30",
+      "updated_at": "2026-12-23 15:20:56.295925+05:30"
+    },
+    {
+      "generation_id": "da9669b7-552d-47db-880d-f82e16a3b13d",
+      "attempt": 1,
+      "trigger": "validation",
+      "validation_error": "breaking: Field required",
+      "instruction": "Validation failed -> breaking: Field required. Fix ONLY these fields: breaking; keep the other fields unchanged. Return the complete JSON object.",
+      "regenerated_output": "{\"title\": \"Version 1 removed\", \"audience\": \"developer\", \"summary\": \"The v1 REST API has been removed in release 5.0. This is a breaking change for integrations that still call /api/v1 paths.\", \"changes\": [\"The v1 REST API has been removed in release 5.0. [v1-deprecation#0]\", \"This is a breaking change for integrations that still call /api/v1 paths. [v1-deprecation#0]\", \"Developers must migrate to the /api/v2 endpoints. [v1-deprecation#0]\", \"Old v1 tokens continue to work with v2 endpoints. [v1-deprecation#0]\"], \"citations\": [\"v1-deprecation#0\"], \"breaking\": true}",
+      "result": "repaired",
+      "id": "88a0dd06-fa71-4c42-9cf4-cfb77d4b6588",
+      "created_at": "2026-12-23 15:20:56.352345+05:30",
+      "updated_at": "2026-12-23 15:20:56.358123+05:30"
+    },
+    {
+      "generation_id": "83a9d007-afe5-480e-99fa-86e2e03bc1d1",
+      "attempt": 1,
+      "trigger": "validation",
+      "validation_error": "citations: 'invented-source#9' is not one of the retrieved chunk ids; changes.0: 'invented-source#9' is not one of the retrieved chunk ids",
+      "instruction": "Validation failed -> citations: 'invented-source#9' is not one of the retrieved chunk ids; changes.0: 'invented-source#9' is not one of the retrieved chunk ids. Fix ONLY these fields: changes, citations; keep the other fields unchanged. Return the complete JSON object.",
+      "regenerated_output": "{\"title\": \"Project exports\", \"audience\": \"end-user\", \"summary\": \"Exports larger than 10000 tasks run in the background and send an email with a download link. Project exports can now be generated as CSV or JSON files.\", \"breaking\": false, \"changes\": [\"Exports larger than 10000 tasks run in the background and send an email with a download link. [csv-export#0]\", \"Project exports can now be generated as CSV or JSON files. [csv-export#0]\", \"Download links expire after 72 hours. [csv-export#0]\", \"Only project admins and workspace admins can export a project. [csv-export#0]\"], \"citations\": [\"csv-export#0\"]}",
+      "result": "repaired",
+      "id": "c87fac30-04a7-4eaf-ae0a-e27b9c788871",
+      "created_at": "2026-12-23 15:20:56.388996+05:30",
+      "updated_at": "2026-12-23 15:20:56.394349+05:30"
+    },
+    {
+      "generation_id": "bafea67d-71af-41d7-a5bd-b96aa24f8b69",
+      "attempt": 1,
+      "trigger": "validation",
+      "validation_error": "title: String should have at most 80 characters",
+      "instruction": "Validation failed -> title: String should have at most 80 characters. Fix ONLY these fields: title; keep the other fields unchanged. Return the complete JSON object.",
+      "regenerated_output": "{\"audience\": \"end-user\", \"summary\": \"The maximum attachment size is now 250 MB per file on Enterprise and 50 MB on Team. Deleted attachments can be restored for 30 days.\", \"changes\": [\"The maximum attachment size is now 250 MB per file on Enterprise and 50 MB on Team. [attachments#0]\", \"Deleted attachments can be restored for 30 days. [attachments#0]\", \"Image attachments show inline previews. [attachments#0]\", \"Files are scanned for malware before they can be downloaded. [attachments#0]\"], \"breaking\": false, \"citations\": [\"attachments#0\"], \"title\": \"Bigger files - a comprehensive overview of everything newBigger files - a comprehensive overview of everything new\"}",
+      "result": "still_invalid",
+      "id": "ddb38d73-f2fb-4197-8efc-7e011b0a5173",
+      "created_at": "2026-12-23 15:20:56.471679+05:30",
+      "updated_at": "2026-12-23 15:20:56.476816+05:30"
+    },
+    {
+      "generation_id": "bafea67d-71af-41d7-a5bd-b96aa24f8b69",
+      "attempt": 2,
+      "trigger": "validation",
+      "validation_error": "title: String should have at most 80 characters",
+      "instruction": "Validation failed -> title: String should have at most 80 characters. Fix ONLY these fields: title; keep the other fields unchanged. Return the complete JSON object.",
+      "regenerated_output": "{\"audience\": \"end-user\", \"summary\": \"The maximum attachment size is now 250 MB per file on Enterprise and 50 MB on Team. Deleted attachments can be restored for 30 days.\", \"changes\": [\"The maximum attachment size is now 250 MB per file on Enterprise and 50 MB on Team. [attachments#0]\", \"Deleted attachments can be restored for 30 days. [attachments#0]\", \"Image attachments show inline previews. [attachments#0]\", \"Files are scanned for malware before they can be downloaded. [attachments#0]\"], \"breaking\": false, \"citations\": [\"attachments#0\"], \"title\": \"Bigger files\"}",
+      "result": "repaired",
+      "id": "2f6194c7-4bfe-4c70-b765-74ef9617c661",
+      "created_at": "2026-12-23 15:20:56.477750+05:30",
+      "updated_at": "2026-12-23 15:20:56.483425+05:30"
+    },
+    {
+      "generation_id": "2d393741-b894-43cd-b93c-89a65fb3d45e",
+      "attempt": 1,
+      "trigger": "validation",
+      "validation_error": "title: String should have at most 80 characters",
+      "instruction": "Validation failed -> title: String should have at most 80 characters. Fix ONLY these fields: title; keep the other fields unchanged. Return the complete JSON object.",
+      "regenerated_output": "{\"audience\": \"end-user\", \"summary\": \"Two-way calendar sync is available for Google Calendar and Outlook. Moving an event in the calendar updates the task due date.\", \"changes\": [\"Two-way calendar sync is available for Google Calendar and Outlook. [calendar-sync#0]\", \"Moving an event in the calendar updates the task due date. [calendar-sync#0]\", \"Tasks with due dates appear as all-day events. [calendar-sync#0]\", \"Sync runs every 5 minutes. [calendar-sync#0]\"], \"breaking\": false, \"citations\": [\"calendar-sync#0\"], \"title\": \"Calendar sync\"}",
+      "result": "repaired",
+      "id": "5cdb2e90-e117-43ed-ac8a-a6268929cc83",
+      "created_at": "2026-12-23 15:20:56.524033+05:30",
+      "updated_at": "2026-12-23 15:20:56.529816+05:30"
+    },
+    {
+      "generation_id": "72252b03-3fdb-4de0-aa62-b35c0955b4e2",
+      "attempt": 1,
+      "trigger": "validation",
+      "validation_error": "breaking: Field required",
+      "instruction": "Validation failed -> breaking: Field required. Fix ONLY these fields: breaking; keep the other fields unchanged. Return the complete JSON object.",
+      "regenerated_output": "{\"title\": \"Audit streaming\", \"audience\": \"developer\", \"summary\": \"The audit log can be exported as CSV or streamed to an external SIEM system. The audit log records sign-ins, permission changes, exports and token creation.\", \"changes\": [\"The audit log can be exported as CSV or streamed to an external SIEM system. [audit-log#0]\", \"The audit log records sign-ins, permission changes, exports and token creation. [audit-log#0]\", \"Events are retained for 365 days on Enterprise and 90 days on Team. [audit-log#0]\", \"Admins can filter events by actor, action and date range. [audit-log#0]\"], \"citations\": [\"audit-log#0\"], \"breaking\": false}",
+      "result": "repaired",
+      "id": "35b957e4-c10a-4b7d-8869-123e57af6660",
+      "created_at": "2026-12-23 15:20:56.636255+05:30",
+      "updated_at": "2026-12-23 15:20:56.642538+05:30"
+    },
+    {
+      "generation_id": "e3df4110-28aa-4d04-8170-12a4eaca168a",
+      "attempt": 1,
+      "trigger": "validation",
+      "validation_error": "title: String should have at most 80 characters",
+      "instruction": "Validation failed -> title: String should have at most 80 characters. Fix ONLY these fields: title; keep the other fields unchanged. Return the complete JSON object.",
+      "regenerated_output": "{\"audience\": \"admin\", \"summary\": \"SSO is available on the Enterprise plan only. Single sign-on supports SAML 2.0 and OpenID Connect providers.\", \"changes\": [\"SSO is available on the Enterprise plan only. [sso#0]\", \"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"Customers report noticeably faster onboarding across global teams. [sso#0]\"], \"breaking\": false, \"citations\": [\"sso#0\"], \"title\": \"Enterprise plan - a comprehensive overview of everything newEnterprise plan - a comprehensive overview of everything new\"}",
+      "result": "still_invalid",
+      "id": "516d557d-8a08-4d5d-ba8e-1534cb3d23ac",
+      "created_at": "2026-12-23 15:20:56.704563+05:30",
+      "updated_at": "2026-12-23 15:20:56.709183+05:30"
+    },
+    {
+      "generation_id": "e3df4110-28aa-4d04-8170-12a4eaca168a",
+      "attempt": 2,
+      "trigger": "validation",
+      "validation_error": "title: String should have at most 80 characters",
+      "instruction": "Validation failed -> title: String should have at most 80 characters. Fix ONLY these fields: title; keep the other fields unchanged. Return the complete JSON object.",
+      "regenerated_output": "{\"audience\": \"admin\", \"summary\": \"SSO is available on the Enterprise plan only. Single sign-on supports SAML 2.0 and OpenID Connect providers.\", \"changes\": [\"SSO is available on the Enterprise plan only. [sso#0]\", \"Single sign-on supports SAML 2.0 and OpenID Connect providers. [sso#0]\", \"Admins can require SSO for all members from the Security settings page. [sso#0]\", \"Customers report noticeably faster onboarding across global teams. [sso#0]\"], \"breaking\": false, \"citations\": [\"sso#0\"], \"title\": \"Enterprise plan\"}",
+      "result": "repaired",
+      "id": "ad718e9a-a524-471d-b711-8ee260793d57",
+      "created_at": "2026-12-23 15:20:56.709940+05:30",
+      "updated_at": "2026-12-23 15:20:56.715827+05:30"
+    }
+  ]
+}

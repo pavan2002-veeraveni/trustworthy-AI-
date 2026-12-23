@@ -1,0 +1,12 @@
+{
+  "provider": "mock",
+  "model": "mock-extractive-v1",
+  "simulated": true,
+  "data": {
+    "generations": 30,
+    "accepted": 29,
+    "failed_first_critique": 3,
+    "improved_notes": 3,
+    "max_critiques_used": 2
+  }
+}

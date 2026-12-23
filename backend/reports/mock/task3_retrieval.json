@@ -1,0 +1,152 @@
+{
+  "provider": "mock",
+  "model": "mock-extractive-v1",
+  "simulated": true,
+  "data": [
+    {
+      "query": "What changed in API rate limits?",
+      "results": [
+        {
+          "id": "api-rate-limits#0",
+          "text": "Nimbus API rate limits changed in version 4.2. Each API token may send 600 requests per minute on the Team plan. Enterprise workspaces may send 3000 requests per minute. Requests over the limit receive HTTP status 429 with a Retry-After header. Rate limit counters reset every 60 seconds. Webhook deliveries do not count against the request limit.",
+          "score": 0.4418,
+          "document": "api-rate-limits.txt"
+        },
+        {
+          "id": "v1-deprecation#0",
+          "text": "The v1 REST API has been removed in release 5.0. This is a breaking change for integrations that still call /api/v1 paths. Developers must migrate to the /api/v2 endpoints. The v2 task object renames the assignee field to assignees and returns a list. Old v1 tokens continue to work with v2 endpoints.",
+          "score": 0.2138,
+          "document": "v1-deprecation.txt"
+        },
+        {
+          "id": "api-tokens#0",
+          "text": "Personal API tokens now expire after 90 days by default. Admins can set a maximum token lifetime of up to 1 year. Tokens are shown only once at creation time. Each token can be limited to read-only scope. Revoking a token takes effect within 60 seconds.",
+          "score": 0.1174,
+          "document": "api-tokens.txt"
+        },
+        {
+          "id": "audit-log#0",
+          "text": "The audit log records sign-ins, permission changes, exports and token creation. Events are retained for 365 days on Enterprise and 90 days on Team. Admins can filter events by actor, action and date range. The audit log can be exported as CSV or streamed to an external SIEM system.",
+          "score": 0.0667,
+          "document": "audit-log.txt"
+        }
+      ]
+    },
+    {
+      "query": "Announce webhook signing and retries",
+      "results": [
+        {
+          "id": "webhooks#0",
+          "text": "Webhooks now sign every delivery with an HMAC SHA-256 signature in the X-Nimbus-Signature header. Failed deliveries are retried 5 times with exponential backoff. A delivery times out after 10 seconds. After 3 days of continuous failures the endpoint is disabled and workspace admins receive an email.",
+          "score": 0.2261,
+          "document": "webhooks.txt"
+        },
+        {
+          "id": "permissions#0",
+          "text": "Projects now have four roles: Owner, Editor, Commenter and Viewer. Only Owners can delete a project or change its members. Guests can be added as Commenter or Viewer only. Workspace admins can set the default role for new members. Role changes are recorded in the audit log.",
+          "score": 0.1459,
+          "document": "permissions.txt"
+        },
+        {
+          "id": "csv-export#0",
+          "text": "Project exports can now be generated as CSV or JSON files. Exports larger than 10000 tasks run in the background and send an email with a download link. Download links expire after 72 hours. Only project admins and workspace admins can export a project. Attachments are not included in exports.",
+          "score": 0.1313,
+          "document": "csv-export.txt"
+        },
+        {
+          "id": "backups#0",
+          "text": "Workspace data is backed up every 6 hours. Backups are encrypted with AES-256 and kept for 35 days. Workspace admins can request a restore of a deleted project within 30 days. Restores do not overwrite newer data; they create a copy of the project.",
+          "score": 0.0781,
+          "document": "backups.txt"
+        }
+      ]
+    },
+    {
+      "query": "Summarise SSO support for administrators",
+      "results": [
+        {
+          "id": "sso#0",
+          "text": "Single sign-on supports SAML 2.0 and OpenID Connect providers. Admins can require SSO for all members from the Security settings page. SSO is available on the Enterprise plan only. Users who already have a password keep it until an admin enforces SSO. Session length can be set between 1 hour and 30 days.",
+          "score": 0.2801,
+          "document": "sso.txt"
+        },
+        {
+          "id": "data-residency#0",
+          "text": "Enterprise workspaces can choose to store data in the EU or the US. The region is selected when the workspace is created. Moving an existing workspace to another region requires a support request and takes up to 5 business days. Backups remain in the same region as the primary data.",
+          "score": 0.0781,
+          "document": "data-residency.txt"
+        },
+        {
+          "id": "performance#0",
+          "text": "Board views with more than 1000 tasks now load about 40 percent faster because cards are rendered only when visible. The timeline view loads dependencies on demand. Browser memory use on large boards has been reduced. Internet Explorer is no longer supported.",
+          "score": 0.0772,
+          "document": "performance.txt"
+        },
+        {
+          "id": "mobile-offline#0",
+          "text": "The mobile app supports offline editing of tasks and comments. Changes made offline sync automatically when the device reconnects. The app keeps the 500 most recently viewed tasks available offline. Conflicting edits keep the newest change and record the older one in task history.",
+          "score": 0.0668,
+          "document": "mobile-offline.txt"
+        }
+      ]
+    },
+    {
+      "query": "Explain offline editing in the mobile app",
+      "results": [
+        {
+          "id": "mobile-offline#0",
+          "text": "The mobile app supports offline editing of tasks and comments. Changes made offline sync automatically when the device reconnects. The app keeps the 500 most recently viewed tasks available offline. Conflicting edits keep the newest change and record the older one in task history.",
+          "score": 0.5379,
+          "document": "mobile-offline.txt"
+        },
+        {
+          "id": "dark-mode#0",
+          "text": "Dark mode is available in the web app and the desktop app. Users can choose Light, Dark or System from Profile settings. The System option follows the operating system preference. Printed pages always use the light theme. Custom project colours are adjusted for contrast in dark mode.",
+          "score": 0.1777,
+          "document": "dark-mode.txt"
+        },
+        {
+          "id": "slack#0",
+          "text": "The Slack integration posts task updates to a chosen channel. Users can create a task from any Slack message using the message menu. The /nimbus command searches tasks without leaving Slack. Admins must approve the app before members can connect it. Private project updates are never posted to public channels.",
+          "score": 0.1164,
+          "document": "slack.txt"
+        },
+        {
+          "id": "backups#0",
+          "text": "Workspace data is backed up every 6 hours. Backups are encrypted with AES-256 and kept for 35 days. Workspace admins can request a restore of a deleted project within 30 days. Restores do not overwrite newer data; they create a copy of the project.",
+          "score": 0.0698,
+          "document": "backups.txt"
+        }
+      ]
+    },
+    {
+      "query": "Describe the new CSV and JSON project export",
+      "results": [
+        {
+          "id": "csv-export#0",
+          "text": "Project exports can now be generated as CSV or JSON files. Exports larger than 10000 tasks run in the background and send an email with a download link. Download links expire after 72 hours. Only project admins and workspace admins can export a project. Attachments are not included in exports.",
+          "score": 0.5285,
+          "document": "csv-export.txt"
+        },
+        {
+          "id": "search#0",
+          "text": "Search now covers task titles, descriptions, comments and attachment file names. Results can be filtered by project, assignee, label and date. Search supports exact phrases in double quotes. New content appears in search results within 30 seconds. Recent searches are stored for 14 days.",
+          "score": 0.3554,
+          "document": "search.txt"
+        },
+        {
+          "id": "audit-log#0",
+          "text": "The audit log records sign-ins, permission changes, exports and token creation. Events are retained for 365 days on Enterprise and 90 days on Team. Admins can filter events by actor, action and date range. The audit log can be exported as CSV or streamed to an external SIEM system.",
+          "score": 0.2,
+          "document": "audit-log.txt"
+        },
+        {
+          "id": "api-rate-limits#0",
+          "text": "Nimbus API rate limits changed in version 4.2. Each API token may send 600 requests per minute on the Team plan. Enterprise workspaces may send 3000 requests per minute. Requests over the limit receive HTTP status 429 with a Retry-After header. Rate limit counters reset every 60 seconds. Webhook deliveries do not count against the request limit.",
+          "score": 0.1473,
+          "document": "api-rate-limits.txt"
+        }
+      ]
+    }
+  ]
+}

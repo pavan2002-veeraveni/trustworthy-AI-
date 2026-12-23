@@ -1,0 +1,14 @@
+RAG Hallucination Mitigation, Grounding, and Citation Techniques
+
+In Retrieval-Augmented Generation (RAG), hallucinations occur when an LLM generates plausible-sounding statements not supported by retrieved source text. Root causes include parametric bias (relying on static training weights over context), retrieval gaps (missing relevant chunks), noisy or conflicting retrieved passages, and generative overreach (extrapolating past the evidence).
+
+Core grounding techniques:
+Hybrid retrieval combines dense semantic embeddings with sparse keyword matching (such as BM25) to reduce missed terminology. Cross-encoder rerankers reorder retrieved chunks so the most relevant evidence appears prominently in the context window. Context compression and sentence-window retrieval strip irrelevant text that can distract the model. Strict prompting instructs the model to refuse or report insufficient evidence when a claim cannot be directly derived from the retrieved passages.
+
+Citation enforcement techniques:
+Inline source attribution requires placing chunk or document identifiers directly next to every factual claim. Attribution-focused prompts mandate citations for statistics, dates, and product behavior. Post-hoc citation matching uses embedding similarity or lexical overlap checks to verify that cited chunks actually support each sentence.
+
+Closed-loop verification:
+Self-check and critic models review draft summaries against retrieved chunks using natural language inference (NLI) entailment checks. Automated RAG evaluation tracks context relevance, groundedness (faithfulness), and answer relevance. When a draft fails faithfulness checks, systems should trigger a bounded rewrite/repair loop or remove unsupported sentences before returning output to users.
+
+Source references: RAG grounding and hallucination mitigation literature (MDPI, Splunk, Mem0 guides, 2024-2026).

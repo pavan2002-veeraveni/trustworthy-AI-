@@ -1,0 +1,1 @@
+Dark mode is available in the web app and the desktop app. Users can choose Light, Dark or System from Profile settings. The System option follows the operating system preference. Printed pages always use the light theme. Custom project colours are adjusted for contrast in dark mode.

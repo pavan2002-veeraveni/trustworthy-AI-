@@ -1,0 +1,1 @@
+The maximum attachment size is now 250 MB per file on Enterprise and 50 MB on Team. Image attachments show inline previews. Files are scanned for malware before they can be downloaded. Deleted attachments can be restored for 30 days. Storage usage is shown on the workspace billing page.

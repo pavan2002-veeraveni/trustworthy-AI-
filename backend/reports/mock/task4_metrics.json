@@ -1,0 +1,40 @@
+{
+  "provider": "mock",
+  "model": "mock-extractive-v1",
+  "simulated": true,
+  "data": {
+    "mitigation": "Stricter generation prompt (temperature unchanged)",
+    "judge": "rule_judge",
+    "labelled_claims": 368,
+    "variants": [
+      {
+        "evaluation_id": "3a2d4c3c-5c81-4f16-86f6-7f250743cf4e",
+        "variant": "baseline",
+        "notes": 30,
+        "total_claims": 184,
+        "supported": 157,
+        "unsupported": 17,
+        "contradicted": 10,
+        "hallucination_rate": 14.67,
+        "severity_score": 0.2011,
+        "id": "dd7b9932-a996-4e76-90b3-d6e89bbebcdb",
+        "created_at": "2026-12-23 15:20:57.651962+05:30",
+        "updated_at": "2026-12-23 15:20:57.651964+05:30"
+      },
+      {
+        "evaluation_id": "3a2d4c3c-5c81-4f16-86f6-7f250743cf4e",
+        "variant": "mitigated",
+        "notes": 30,
+        "total_claims": 184,
+        "supported": 177,
+        "unsupported": 4,
+        "contradicted": 3,
+        "hallucination_rate": 3.8,
+        "severity_score": 0.0543,
+        "id": "e98cc1ed-95fe-4ba2-9c55-02bf1514b027",
+        "created_at": "2026-12-23 15:20:58.209072+05:30",
+        "updated_at": "2026-12-23 15:20:58.209074+05:30"
+      }
+    ]
+  }
+}

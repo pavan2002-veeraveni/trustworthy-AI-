@@ -1,0 +1,1 @@
+Nimbus API rate limits changed in version 4.2. Each API token may send 600 requests per minute on the Team plan. Enterprise workspaces may send 3000 requests per minute. Requests over the limit receive HTTP status 429 with a Retry-After header. Rate limit counters reset every 60 seconds. Webhook deliveries do not count against the request limit.

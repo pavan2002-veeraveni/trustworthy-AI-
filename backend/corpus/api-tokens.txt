@@ -1,0 +1,1 @@
+Personal API tokens now expire after 90 days by default. Admins can set a maximum token lifetime of up to 1 year. Tokens are shown only once at creation time. Each token can be limited to read-only scope. Revoking a token takes effect within 60 seconds.

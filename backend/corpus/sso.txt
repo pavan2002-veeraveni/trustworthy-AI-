@@ -1,0 +1,1 @@
+Single sign-on supports SAML 2.0 and OpenID Connect providers. Admins can require SSO for all members from the Security settings page. SSO is available on the Enterprise plan only. Users who already have a password keep it until an admin enforces SSO. Session length can be set between 1 hour and 30 days.

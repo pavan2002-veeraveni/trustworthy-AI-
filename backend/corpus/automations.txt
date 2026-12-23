@@ -1,0 +1,1 @@
+Automations run actions when a task changes status, becomes overdue or gets a label. Each project can have up to 25 active automations on Team and 100 on Enterprise. Automation runs are listed with success or failure status for 30 days. A failing automation is paused after 10 consecutive errors.

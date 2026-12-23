@@ -1,0 +1,1 @@
+The audit log records sign-ins, permission changes, exports and token creation. Events are retained for 365 days on Enterprise and 90 days on Team. Admins can filter events by actor, action and date range. The audit log can be exported as CSV or streamed to an external SIEM system.

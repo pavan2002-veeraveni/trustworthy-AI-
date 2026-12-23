@@ -1,0 +1,182 @@
+[
+ {
+  "id": "eval-01",
+  "title": "API limits",
+  "audience": "developer",
+  "prompt": "Request limits per token and what happens when exceeded"
+ },
+ {
+  "id": "eval-02",
+  "title": "Signed webhooks",
+  "audience": "developer",
+  "prompt": "Webhook signature header, retries and timeout"
+ },
+ {
+  "id": "eval-03",
+  "title": "SSO enforcement",
+  "audience": "admin",
+  "prompt": "Requiring single sign-on and session length"
+ },
+ {
+  "id": "eval-04",
+  "title": "Audit trail",
+  "audience": "admin",
+  "prompt": "Audit log retention and export options"
+ },
+ {
+  "id": "eval-05",
+  "title": "Token expiry",
+  "audience": "developer",
+  "prompt": "New API token expiration and revocation rules"
+ },
+ {
+  "id": "eval-06",
+  "title": "Version 1 removed",
+  "audience": "developer",
+  "prompt": "Removal of the v1 REST API and migration"
+ },
+ {
+  "id": "eval-07",
+  "title": "Cursor pagination",
+  "audience": "developer",
+  "prompt": "How pagination works in API v2"
+ },
+ {
+  "id": "eval-08",
+  "title": "Project exports",
+  "audience": "end-user",
+  "prompt": "Exporting large projects and download links"
+ },
+ {
+  "id": "eval-09",
+  "title": "Dark theme",
+  "audience": "end-user",
+  "prompt": "Dark mode choices and printing"
+ },
+ {
+  "id": "eval-10",
+  "title": "Work offline",
+  "audience": "end-user",
+  "prompt": "Offline tasks on mobile and sync conflicts"
+ },
+ {
+  "id": "eval-11",
+  "title": "Daily digest",
+  "audience": "end-user",
+  "prompt": "Digest emails and notification settings"
+ },
+ {
+  "id": "eval-12",
+  "title": "Better search",
+  "audience": "end-user",
+  "prompt": "What search covers and filtering results"
+ },
+ {
+  "id": "eval-13",
+  "title": "Project roles",
+  "audience": "admin",
+  "prompt": "Project roles and guest permissions"
+ },
+ {
+  "id": "eval-14",
+  "title": "Bigger files",
+  "audience": "end-user",
+  "prompt": "Attachment size limits and restoring files"
+ },
+ {
+  "id": "eval-15",
+  "title": "Automation limits",
+  "audience": "admin",
+  "prompt": "Automation limits and failure handling"
+ },
+ {
+  "id": "eval-16",
+  "title": "Repeating tasks",
+  "audience": "end-user",
+  "prompt": "Recurring tasks and what gets copied"
+ },
+ {
+  "id": "eval-17",
+  "title": "Calendar sync",
+  "audience": "end-user",
+  "prompt": "Syncing due dates with Google Calendar and Outlook"
+ },
+ {
+  "id": "eval-18",
+  "title": "Slack app",
+  "audience": "end-user",
+  "prompt": "Creating tasks from Slack messages"
+ },
+ {
+  "id": "eval-19",
+  "title": "Data regions",
+  "audience": "admin",
+  "prompt": "Choosing EU or US data storage"
+ },
+ {
+  "id": "eval-20",
+  "title": "Backup policy",
+  "audience": "admin",
+  "prompt": "Backup frequency, encryption and restore"
+ },
+ {
+  "id": "eval-21",
+  "title": "Faster boards",
+  "audience": "end-user",
+  "prompt": "Performance improvements on large boards"
+ },
+ {
+  "id": "eval-22",
+  "title": "Invoices",
+  "audience": "admin",
+  "prompt": "Invoices, seats and prorated billing"
+ },
+ {
+  "id": "eval-23",
+  "title": "Webhook failures",
+  "audience": "admin",
+  "prompt": "When a failing webhook endpoint is disabled"
+ },
+ {
+  "id": "eval-24",
+  "title": "Token scopes",
+  "audience": "admin",
+  "prompt": "Limiting token scope and maximum lifetime"
+ },
+ {
+  "id": "eval-25",
+  "title": "Audit streaming",
+  "audience": "developer",
+  "prompt": "Streaming audit events to a SIEM"
+ },
+ {
+  "id": "eval-26",
+  "title": "Guest access",
+  "audience": "admin",
+  "prompt": "What guests can do and whether they are billed"
+ },
+ {
+  "id": "eval-27",
+  "title": "Restore data",
+  "audience": "end-user",
+  "prompt": "Restoring deleted projects and attachments"
+ },
+ {
+  "id": "eval-28",
+  "title": "Integration approval",
+  "audience": "admin",
+  "prompt": "Approving integrations and private project updates"
+ },
+ {
+  "id": "eval-29",
+  "title": "Page sizes",
+  "audience": "developer",
+  "prompt": "Default and maximum page size and cursor lifetime"
+ },
+ {
+  "id": "eval-30",
+  "title": "Enterprise plan",
+  "audience": "admin",
+  "prompt": "Capabilities available on the Enterprise plan"
+ }
+]
