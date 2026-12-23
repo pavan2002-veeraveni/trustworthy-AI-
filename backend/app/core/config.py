@@ -44,6 +44,7 @@ class Settings(BaseSettings):
     jwt_secret_key: SecretStr = Field(default_factory=lambda: SecretStr(secrets.token_urlsafe(48)))
     access_token_expire_minutes: int = 1440
     seed_demo_users: bool = False
+    expose_demo_credentials: bool = False
     demo_admin_password: SecretStr | None = None
     demo_developer_password: SecretStr | None = None
     demo_enduser_password: SecretStr | None = None

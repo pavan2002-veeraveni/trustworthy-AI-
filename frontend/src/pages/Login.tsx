@@ -1,18 +1,27 @@
+import { useQuery } from "@tanstack/react-query";
 import { ShieldCheck } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Button, Card } from "../components/ui";
-import { errorMessage } from "../services/api";
+import { errorMessage, get } from "../services/api";
 import { useAuth } from "../services/auth";
 
-const ROLE_HINTS = [
+interface RoleAccount {
+  role: string;
+  label: string;
+  username: string;
+  desc: string;
+  password?: string;
+}
+
+const DEFAULT_ROLE_HINTS: readonly RoleAccount[] = [
   { role: "admin", label: "Admin", username: "admin", desc: "Full access, user & RBAC management, delete docs, claim review" },
   { role: "developer", label: "Developer", username: "developer", desc: "Upload/seed docs, generate, validate, run evaluations, view traces" },
   { role: "end-user", label: "End User", username: "enduser", desc: "Browse docs, search, generate & view end-user release notes" },
-] as const;
+];
 
-const RESERVED_SEEDED_USERNAMES = new Set<string>(ROLE_HINTS.map((r) => r.username));
+const RESERVED_SEEDED_USERNAMES = new Set<string>(DEFAULT_ROLE_HINTS.map((r) => r.username));
 
 export default function Login() {
   const { login, register } = useAuth();
@@ -21,29 +30,50 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState({ username: "", email: "", full_name: "", password: "" });
 
+  const demoQuery = useQuery({
+    queryKey: ["demo-accounts"],
+    retry: false,
+    staleTime: 60_000,
+    queryFn: () => get<RoleAccount[]>("/auth/demo-accounts"),
+  });
+  const roleCards = demoQuery.data && demoQuery.data.length > 0 ? demoQuery.data : DEFAULT_ROLE_HINTS;
+  const hasDemoPasswords = Boolean(demoQuery.data?.some((a) => a.password));
+
   function switchMode(next: "login" | "register") {
     setMode(next);
     if (next === "register" && RESERVED_SEEDED_USERNAMES.has(form.username.trim().toLowerCase())) {
-      setForm({ ...form, username: "" });
+      setForm({ ...form, username: "", password: "" });
+    }
+  }
+
+  async function signInWith(username: string, password: string) {
+    setBusy(true);
+    try {
+      const user = await login(username, password);
+      toast.success(`Signed in as ${user.username} (${user.role})`);
+      navigate("/", { replace: true });
+    } catch (error) {
+      toast.error(errorMessage(error));
+    } finally {
+      setBusy(false);
     }
   }
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    if (mode === "login") {
+      await signInWith(form.username, form.password);
+      return;
+    }
     setBusy(true);
     try {
-      if (mode === "login") {
-        const user = await login(form.username, form.password);
-        toast.success(`Signed in as ${user.username} (${user.role})`);
-      } else {
-        const user = await register({
-          username: form.username,
-          email: form.email,
-          full_name: form.full_name,
-          password: form.password,
-        });
-        toast.success(`Account created as ${user.role}`);
-      }
+      const user = await register({
+        username: form.username,
+        email: form.email,
+        full_name: form.full_name,
+        password: form.password,
+      });
+      toast.success(`Account created as ${user.role}`);
       navigate("/", { replace: true });
     } catch (error) {
       toast.error(errorMessage(error));
@@ -111,30 +141,54 @@ export default function Login() {
           )}
         </Card>
 
-        <Card title="Platform roles (multiple users per role)">
+        <Card title="Demo accounts (multiple users per role)">
           <p className="mb-3 text-sm text-muted">
-            Every account gets its own unique username and email. Multiple accounts can share any role below.
-            Passwords come from environment variables (<code>DEMO_*_PASSWORD</code>):
+            {hasDemoPasswords
+              ? "Click a demo account below to fill credentials, or use Quick sign in:"
+              : "Every account gets its own unique username and email. Multiple accounts can share any role below:"}
           </p>
           <div className="space-y-2">
-            {ROLE_HINTS.map((hint) => (
-              <button
-                key={hint.role}
-                type="button"
-                className="w-full rounded-md border border-line bg-bg p-3 text-left transition hover:border-primary"
-                onClick={() => {
-                  setMode("login");
-                  setForm({ ...form, username: hint.username, password: "" });
-                  document.getElementById("auth-password")?.focus();
-                }}
+            {roleCards.map((account) => (
+              <div
+                key={account.role}
+                className="rounded-md border border-line bg-bg p-3 transition hover:border-primary"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-sm">{hint.label}</span>
-                  <span className="rounded bg-card px-2 py-0.5 text-xs font-mono text-primary">{hint.role}</span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-sm">{account.label}</span>
+                  <span className="rounded bg-card px-2 py-0.5 text-xs font-mono text-primary">{account.role}</span>
                 </div>
-                <p className="mt-1 text-xs text-muted">{hint.desc}</p>
-                <p className="mt-1 text-xs font-mono text-muted">seeded sign-in username: {hint.username}</p>
-              </button>
+                <p className="mt-1 text-xs text-muted">{account.desc}</p>
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-mono text-muted">
+                    {account.password ? `${account.username} / ${account.password}` : `username: ${account.username}`}
+                  </span>
+                  <div className="flex gap-1.5">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      type="button"
+                      disabled={busy}
+                      onClick={() => {
+                        setMode("login");
+                        setForm({ ...form, username: account.username, password: account.password ?? "" });
+                        if (!account.password) document.getElementById("auth-password")?.focus();
+                      }}
+                    >
+                      Fill
+                    </Button>
+                    {account.password && (
+                      <Button
+                        size="sm"
+                        type="button"
+                        disabled={busy}
+                        onClick={() => signInWith(account.username, account.password!)}
+                      >
+                        Sign in
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         </Card>

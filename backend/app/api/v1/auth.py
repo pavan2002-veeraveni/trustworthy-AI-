@@ -66,6 +66,31 @@ def login(body: LoginRequest, db: Db, settings: Config):
     return envelope(_issue_session(user, settings))
 
 
+@router.get("/demo-accounts")
+def demo_accounts(settings: Config):
+    """Return env-configured demo credentials only when explicitly enabled."""
+    if not (settings.seed_demo_users and settings.expose_demo_credentials):
+        return envelope([])
+    specs = (
+        ("admin", "Admin", "admin",
+         "Full access, user & RBAC management, delete docs, claim review",
+         settings.demo_admin_password),
+        ("developer", "Developer", "developer",
+         "Upload/seed docs, generate, validate, run evaluations, view traces",
+         settings.demo_developer_password),
+        ("enduser", "End User", "end-user",
+         "Browse docs, search, generate & view end-user release notes",
+         settings.demo_enduser_password),
+    )
+    items = [
+        {"username": u, "label": label, "role": role, "desc": desc,
+         "password": secret.get_secret_value().strip()}
+        for u, label, role, desc, secret in specs
+        if secret and secret.get_secret_value().strip()
+    ]
+    return envelope(items)
+
+
 @router.get("/me")
 def me(user: CurrentUser):
     return envelope(serialize_user(user, include_permissions=True))
