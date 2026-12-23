@@ -112,3 +112,81 @@ jobs:
 
       - name: Type-check and build production bundle
         run: npm run build
+
+  docker-build:
+    name: Docker builds & staging smoke test
+    runs-on: ubuntu-latest
+    needs: [backend-tests, frontend-checks]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Validate Compose configs (base, staging, production)
+        run: |
+          POSTGRES_PASSWORD=ci_pg_pass JWT_SECRET_KEY=ci_jwt_secret \
+            docker compose -f docker-compose.yml config --quiet
+          POSTGRES_PASSWORD=ci_pg_pass JWT_SECRET_KEY=ci_jwt_secret \
+            docker compose -f docker-compose.staging.yml config --quiet
+          POSTGRES_PASSWORD=ci_pg_pass JWT_SECRET_KEY=ci_jwt_secret CORS_ORIGINS=https://example.com \
+            docker compose -f docker-compose.prod.yml config --quiet
+
+      - name: Build backend Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: backend/Dockerfile
+          push: false
+          load: true
+          tags: tgai-backend:ci
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
+
+      - name: Build frontend Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: frontend
+          file: frontend/Dockerfile
+          push: false
+          load: true
+          tags: tgai-frontend:ci
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
+
+      - name: Smoke-test staging Docker Compose stack
+        env:
+          POSTGRES_PASSWORD: ci_staging_password
+          JWT_SECRET_KEY: ci_staging_jwt_secret_key_for_smoke_test
+        run: |
+          docker compose -f docker-compose.staging.yml up --build -d --wait
+          echo "--- Health check through nginx ---"
+          curl -sf http://127.0.0.1:8081/health
+          echo ""
+          echo "--- Frontend SPA check ---"
+          curl -sf -o /dev/null -w "HTTP %{http_code}\n" http://127.0.0.1:8081/
+          echo "--- Auth guard check (expect 401) ---"
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8081/api/v1/documents)
+          echo "Unauth /documents -> $STATUS"
+          test "$STATUS" -eq 401
+          echo "--- Admin login + seed corpus + list docs ---"
+          TOKEN=$(curl -sf -X POST http://127.0.0.1:8081/api/v1/auth/login \
+            -H "Content-Type: application/json" \
+            -d '{"username":"admin","password":"Admin@123"}' \
+            | python3 -c "import sys, json; print(json.load(sys.stdin)['data']['access_token'])")
+          curl -sf -X POST http://127.0.0.1:8081/api/v1/documents/seed \
+            -H "Authorization: Bearer $TOKEN"
+          echo ""
+          DOCS=$(curl -sf http://127.0.0.1:8081/api/v1/documents \
+            -H "Authorization: Bearer $TOKEN" \
+            | python3 -c "import sys, json; print(json.load(sys.stdin)['meta']['total'])")
+          echo "Indexed documents -> $DOCS"
+          test "$DOCS" -ge 20
+
+      - name: Tear down staging stack
+        if: always()
+        env:
+          POSTGRES_PASSWORD: ci_staging_password
+          JWT_SECRET_KEY: ci_staging_jwt_secret_key_for_smoke_test
+        run: docker compose -f docker-compose.staging.yml down -v
